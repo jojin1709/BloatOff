@@ -1,0 +1,15 @@
+[
+  {"package": "com.miui.systemAdSolution", "category": "safe", "reason": "MIUI system ads service. Safe to remove."},
+  {"package": "com.xiaomi.gamecenter", "category": "safe", "reason": "Xiaomi Games hub with trial games and ads."},
+  {"package": "com.miui.analytics", "category": "safe", "reason": "MIUI usage analytics / ad analytics."},
+  {"package": "com.miui.cleanmaster", "category": "safe", "reason": "Pre-installed cleaner app, mostly ads."},
+  {"package": "com.miui.miwallpaper", "category": "careful", "reason": "Mi Wallpaper app. Removing may break wallpaper setting — careful (UAD Expert)."},
+  {"package": "com.miui.video", "category": "careful", "reason": "Mi Video player. Remove only if you use another player."},
+  {"package": "com.miui.cloudservice", "category": "careful", "reason": "Mi Cloud sync. Remove only if you don't use Mi Cloud backup."},
+  {"package": "com.xiaomi.finddevice", "category": "careful", "reason": "Xiaomi Find My Device. Keep if you rely on it; Google Find Hub also exists."},
+  {"package": "com.miui.weather2", "category": "careful", "reason": "MIUI Weather app with ads. Remove if you use another weather app."},
+  {"package": "com.miui.gallery", "category": "careful", "reason": "MIUI Gallery. Remove only if Google Photos is your gallery."},
+  {"package": "com.xiaomi.smarthome", "category": "careful", "reason": "Mi Home controls Xiaomi smart devices. Keep if you own Mi smart devices."},
+  {"package": "com.miui.hybrid", "category": "safe", "reason": "Hybrid (quick-app) ads framework."},
+  {"package": "com.miui.player", "category": "careful", "reason": "MIUI Music player. Remove only if you use another player."}
+]

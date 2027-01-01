@@ -1,0 +1,9 @@
+[
+  {"package_contains": "gamecenter", "category": "safe", "reason": "Brand game-center / trial games hub. Safe to remove."},
+  {"package_contains": "systemAdSolution", "category": "safe", "reason": "System ads component. Removing stops in-system ads."},
+  {"package_contains": ".analytics", "category": "careful", "reason": "Usage-analytics component. Usually safe, check brand first."},
+  {"package_contains": "cleaner", "category": "careful", "reason": "Pre-installed cleaner/booster apps are usually ads + upsells."},
+  {"package_contains": "booster", "category": "careful", "reason": "RAM-booster style app. Usually unnecessary."},
+  {"package_contains": "antivirus", "category": "careful", "reason": "Pre-installed trial antivirus. Usually safe to remove if you use Play Protect."},
+  {"package_contains": "wallpapercarousel", "category": "safe", "reason": "Lockscreen wallpaper ads carousel."}
+]

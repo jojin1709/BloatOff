@@ -1,0 +1,1667 @@
+[
+ {
+  "package": "android.autoinstalls.config.samsung",
+  "category": "safe",
+  "reason": "User-listed waste package. Check before removing if unsure."
+ },
+ {
+  "package": "com.android.apps.tag",
+  "category": "safe",
+  "reason": "User-listed waste package. Check before removing if unsure."
+ },
+ {
+  "package": "com.android.avatarpicker",
+  "category": "safe",
+  "reason": "User-listed waste package. Check before removing if unsure."
+ },
+ {
+  "package": "com.android.bips",
+  "category": "safe",
+  "reason": "User-listed waste package. Check before removing if unsure."
+ },
+ {
+  "package": "com.android.bluetoothmidiservice",
+  "category": "safe",
+  "reason": "User-listed waste package. Check before removing if unsure."
+ },
+ {
+  "package": "com.android.bookmarkprovider",
+  "category": "safe",
+  "reason": "User-listed waste package. Check before removing if unsure."
+ },
+ {
+  "package": "com.android.calllogbackup",
+  "category": "safe",
+  "reason": "User-listed waste package. Check before removing if unsure."
+ },
+ {
+  "package": "com.android.chrome",
+  "category": "safe",
+  "reason": "User-listed waste package. Check before removing if unsure."
+ },
+ {
+  "package": "com.android.devicediagnostics",
+  "category": "safe",
+  "reason": "User-listed waste package. Check before removing if unsure."
+ },
+ {
+  "package": "com.android.dreams.phototable",
+  "category": "safe",
+  "reason": "User-listed waste package. Check before removing if unsure."
+ },
+ {
+  "package": "com.android.dynsystem",
+  "category": "safe",
+  "reason": "User-listed waste package. Check before removing if unsure."
+ },
+ {
+  "package": "com.android.egg",
+  "category": "safe",
+  "reason": "User-listed waste package. Check before removing if unsure."
+ },
+ {
+  "package": "com.android.hotwordenrollment.okgoogle",
+  "category": "safe",
+  "reason": "User-listed waste package. Check before removing if unsure."
+ },
+ {
+  "package": "com.android.hotwordenrollment.xgoogle",
+  "category": "safe",
+  "reason": "User-listed waste package. Check before removing if unsure."
+ },
+ {
+  "package": "com.android.microdroid.empty_payload",
+  "category": "safe",
+  "reason": "User-listed waste package. Check before removing if unsure."
+ },
+ {
+  "package": "com.android.ons",
+  "category": "safe",
+  "reason": "User-listed waste package. Check before removing if unsure."
+ },
+ {
+  "package": "com.android.providers.contactkeys",
+  "category": "safe",
+  "reason": "User-listed waste package. Check before removing if unsure."
+ },
+ {
+  "package": "com.android.providers.partnerbookmarks",
+  "category": "safe",
+  "reason": "User-listed waste package. Check before removing if unsure."
+ },
+ {
+  "package": "com.android.providers.userdictionary",
+  "category": "safe",
+  "reason": "User-listed waste package. Check before removing if unsure."
+ },
+ {
+  "package": "com.android.theme.font.notoserifsource",
+  "category": "safe",
+  "reason": "User-listed waste package. Check before removing if unsure."
+ },
+ {
+  "package": "com.android.traceur",
+  "category": "safe",
+  "reason": "User-listed waste package. Check before removing if unsure."
+ },
+ {
+  "package": "com.android.virtualization.terminal",
+  "category": "safe",
+  "reason": "User-listed waste package. Check before removing if unsure."
+ },
+ {
+  "package": "com.android.wallpaperbackup",
+  "category": "safe",
+  "reason": "User-listed waste package. Check before removing if unsure."
+ },
+ {
+  "package": "com.facebook.appmanager",
+  "category": "safe",
+  "reason": "User-listed waste package. Check before removing if unsure."
+ },
+ {
+  "package": "com.facebook.services",
+  "category": "safe",
+  "reason": "User-listed waste package. Check before removing if unsure."
+ },
+ {
+  "package": "com.facebook.system",
+  "category": "safe",
+  "reason": "User-listed waste package. Check before removing if unsure."
+ },
+ {
+  "package": "com.google.android.adservices.api",
+  "category": "safe",
+  "reason": "User-listed waste package. Check before removing if unsure."
+ },
+ {
+  "package": "com.google.android.aicore",
+  "category": "safe",
+  "reason": "User-listed waste package. Check before removing if unsure."
+ },
+ {
+  "package": "com.google.android.apps.accessibility.voiceaccess",
+  "category": "safe",
+  "reason": "User-listed waste package. Check before removing if unsure."
+ },
+ {
+  "package": "com.google.android.apps.aiwallpapers",
+  "category": "safe",
+  "reason": "User-listed waste package. Check before removing if unsure."
+ },
+ {
+  "package": "com.google.android.apps.bard",
+  "category": "safe",
+  "reason": "User-listed waste package. Check before removing if unsure."
+ },
+ {
+  "package": "com.google.android.apps.maps",
+  "category": "safe",
+  "reason": "User-listed waste package. Check before removing if unsure."
+ },
+ {
+  "package": "com.google.android.apps.messaging",
+  "category": "safe",
+  "reason": "User-listed waste package. Check before removing if unsure."
+ },
+ {
+  "package": "com.google.android.apps.restore",
+  "category": "safe",
+  "reason": "User-listed waste package. Check before removing if unsure."
+ },
+ {
+  "package": "com.google.android.apps.tachyon",
+  "category": "safe",
+  "reason": "User-listed waste package. Check before removing if unsure."
+ },
+ {
+  "package": "com.google.android.appsearch.apk",
+  "category": "safe",
+  "reason": "User-listed waste package. Check before removing if unsure."
+ },
+ {
+  "package": "com.google.android.as",
+  "category": "safe",
+  "reason": "User-listed waste package. Check before removing if unsure."
+ },
+ {
+  "package": "com.google.android.as.oss",
+  "category": "safe",
+  "reason": "User-listed waste package. Check before removing if unsure."
+ },
+ {
+  "package": "com.google.android.configupdater",
+  "category": "safe",
+  "reason": "User-listed waste package. Check before removing if unsure."
+ },
+ {
+  "package": "com.google.android.federatedcompute",
+  "category": "safe",
+  "reason": "User-listed waste package. Check before removing if unsure."
+ },
+ {
+  "package": "com.google.android.feedback",
+  "category": "safe",
+  "reason": "User-listed waste package. Check before removing if unsure."
+ },
+ {
+  "package": "com.google.android.gm",
+  "category": "safe",
+  "reason": "User-listed waste package. Check before removing if unsure."
+ },
+ {
+  "package": "com.google.android.gms.location.history",
+  "category": "safe",
+  "reason": "User-listed waste package. Check before removing if unsure."
+ },
+ {
+  "package": "com.google.android.gms.supervision",
+  "category": "safe",
+  "reason": "User-listed waste package. Check before removing if unsure."
+ },
+ {
+  "package": "com.google.android.googlequicksearchbox",
+  "category": "safe",
+  "reason": "User-listed waste package. Check before removing if unsure."
+ },
+ {
+  "package": "com.google.android.health.connect.backuprestore",
+  "category": "safe",
+  "reason": "User-listed waste package. Check before removing if unsure."
+ },
+ {
+  "package": "com.google.android.healthconnect.controller",
+  "category": "safe",
+  "reason": "User-listed waste package. Check before removing if unsure."
+ },
+ {
+  "package": "com.google.android.ondevicepersonalization.services",
+  "category": "safe",
+  "reason": "User-listed waste package. Check before removing if unsure."
+ },
+ {
+  "package": "com.google.android.onetimeinitializer",
+  "category": "safe",
+  "reason": "User-listed waste package. Check before removing if unsure."
+ },
+ {
+  "package": "com.google.android.overlay.modules.healthfitness.forframework",
+  "category": "safe",
+  "reason": "User-listed waste package. Check before removing if unsure."
+ },
+ {
+  "package": "com.google.android.partnersetup",
+  "category": "safe",
+  "reason": "User-listed waste package. Check before removing if unsure."
+ },
+ {
+  "package": "com.google.android.printservice.recommendation",
+  "category": "safe",
+  "reason": "User-listed waste package. Check before removing if unsure."
+ },
+ {
+  "package": "com.google.android.projection.gearhead",
+  "category": "safe",
+  "reason": "User-listed waste package. Check before removing if unsure."
+ },
+ {
+  "package": "com.google.android.safetycenter.resources",
+  "category": "safe",
+  "reason": "User-listed waste package. Check before removing if unsure."
+ },
+ {
+  "package": "com.google.android.setupwizard",
+  "category": "safe",
+  "reason": "User-listed waste package. Check before removing if unsure."
+ },
+ {
+  "package": "com.google.android.tts",
+  "category": "safe",
+  "reason": "User-listed waste package. Check before removing if unsure."
+ },
+ {
+  "package": "com.google.android.youtube",
+  "category": "safe",
+  "reason": "User-listed waste package. Check before removing if unsure."
+ },
+ {
+  "package": "com.google.ar.core",
+  "category": "safe",
+  "reason": "User-listed waste package. Check before removing if unsure."
+ },
+ {
+  "package": "com.google.audio.hearing.visualization.accessibility.scribe",
+  "category": "safe",
+  "reason": "User-listed waste package. Check before removing if unsure."
+ },
+ {
+  "package": "com.google.mainline.adservices",
+  "category": "safe",
+  "reason": "User-listed waste package. Check before removing if unsure."
+ },
+ {
+  "package": "com.google.mainline.telemetry",
+  "category": "safe",
+  "reason": "User-listed waste package. Check before removing if unsure."
+ },
+ {
+  "package": "com.hiya.star",
+  "category": "safe",
+  "reason": "User-listed waste package. Check before removing if unsure."
+ },
+ {
+  "package": "com.microsoft.appmanager",
+  "category": "safe",
+  "reason": "User-listed waste package. Check before removing if unsure."
+ },
+ {
+  "package": "com.microsoft.skydrive",
+  "category": "safe",
+  "reason": "User-listed waste package. Check before removing if unsure."
+ },
+ {
+  "package": "com.mygalaxy.service",
+  "category": "safe",
+  "reason": "User-listed waste package. Check before removing if unsure."
+ },
+ {
+  "package": "com.qti.qcc",
+  "category": "safe",
+  "reason": "User-listed waste package. Check before removing if unsure."
+ },
+ {
+  "package": "com.qti.snapdragon.qdcm_ff",
+  "category": "safe",
+  "reason": "User-listed waste package. Check before removing if unsure."
+ },
+ {
+  "package": "com.qualcomm.location",
+  "category": "safe",
+  "reason": "User-listed waste package. Check before removing if unsure."
+ },
+ {
+  "package": "com.samsung.SMT",
+  "category": "safe",
+  "reason": "User-listed waste package. Check before removing if unsure."
+ },
+ {
+  "package": "com.samsung.SMT.lang_en_us_l03",
+  "category": "safe",
+  "reason": "User-listed waste package. Check before removing if unsure."
+ },
+ {
+  "package": "com.samsung.SMT.lang_zh_cn_l02",
+  "category": "safe",
+  "reason": "User-listed waste package. Check before removing if unsure."
+ },
+ {
+  "package": "com.samsung.SMT.lang_zh_hk_f00",
+  "category": "safe",
+  "reason": "User-listed waste package. Check before removing if unsure."
+ },
+ {
+  "package": "com.samsung.SMT.lang_zh_tw_f00",
+  "category": "safe",
+  "reason": "User-listed waste package. Check before removing if unsure."
+ },
+ {
+  "package": "com.samsung.aasaservice",
+  "category": "safe",
+  "reason": "User-listed waste package. Check before removing if unsure."
+ },
+ {
+  "package": "com.samsung.accessory.budsunitemgr",
+  "category": "safe",
+  "reason": "User-listed waste package. Check before removing if unsure."
+ },
+ {
+  "package": "com.samsung.android.aicore",
+  "category": "safe",
+  "reason": "User-listed waste package. Check before removing if unsure."
+ },
+ {
+  "package": "com.samsung.android.aircommandmanager",
+  "category": "safe",
+  "reason": "User-listed waste package. Check before removing if unsure."
+ },
+ {
+  "package": "com.samsung.android.allshare.service.mediashare",
+  "category": "safe",
+  "reason": "User-listed waste package. Check before removing if unsure."
+ },
+ {
+  "package": "com.samsung.android.app.camera.sticker.facearavatar.preload",
+  "category": "safe",
+  "reason": "User-listed waste package. Check before removing if unsure."
+ },
+ {
+  "package": "com.samsung.android.app.clipboardedge",
+  "category": "safe",
+  "reason": "User-listed waste package. Check before removing if unsure."
+ },
+ {
+  "package": "com.samsung.android.app.contacts",
+  "category": "safe",
+  "reason": "User-listed waste package. Check before removing if unsure."
+ },
+ {
+  "package": "com.samsung.android.app.dressroom",
+  "category": "safe",
+  "reason": "User-listed waste package. Check before removing if unsure."
+ },
+ {
+  "package": "com.samsung.android.app.earphonetypec",
+  "category": "safe",
+  "reason": "User-listed waste package. Check before removing if unsure."
+ },
+ {
+  "package": "com.samsung.android.app.interpreter",
+  "category": "safe",
+  "reason": "User-listed waste package. Check before removing if unsure."
+ },
+ {
+  "package": "com.samsung.android.app.omcagent",
+  "category": "safe",
+  "reason": "User-listed waste package. Check before removing if unsure."
+ },
+ {
+  "package": "com.samsung.android.app.parentalcare",
+  "category": "safe",
+  "reason": "User-listed waste package. Check before removing if unsure."
+ },
+ {
+  "package": "com.samsung.android.app.routines",
+  "category": "safe",
+  "reason": "User-listed waste package. Check before removing if unsure."
+ },
+ {
+  "package": "com.samsung.android.app.sketchbook",
+  "category": "safe",
+  "reason": "User-listed waste package. Check before removing if unsure."
+ },
+ {
+  "package": "com.samsung.android.app.taskedge",
+  "category": "safe",
+  "reason": "User-listed waste package. Check before removing if unsure."
+ },
+ {
+  "package": "com.samsung.android.app.watchmanagerstub",
+  "category": "safe",
+  "reason": "User-listed waste package. Check before removing if unsure."
+ },
+ {
+  "package": "com.samsung.android.aremoji",
+  "category": "safe",
+  "reason": "User-listed waste package. Check before removing if unsure."
+ },
+ {
+  "package": "com.samsung.android.aremojieditor",
+  "category": "safe",
+  "reason": "User-listed waste package. Check before removing if unsure."
+ },
+ {
+  "package": "com.samsung.android.audiomirroring",
+  "category": "safe",
+  "reason": "User-listed waste package. Check before removing if unsure."
+ },
+ {
+  "package": "com.samsung.android.authfw",
+  "category": "safe",
+  "reason": "User-listed waste package. Check before removing if unsure."
+ },
+ {
+  "package": "com.samsung.android.aware.service",
+  "category": "safe",
+  "reason": "User-listed waste package. Check before removing if unsure."
+ },
+ {
+  "package": "com.samsung.android.bbc.bbcagent",
+  "category": "safe",
+  "reason": "User-listed waste package. Check before removing if unsure."
+ },
+ {
+  "package": "com.samsung.android.beaconmanager",
+  "category": "safe",
+  "reason": "User-listed waste package. Check before removing if unsure."
+ },
+ {
+  "package": "com.samsung.android.bixby.agent",
+  "category": "safe",
+  "reason": "User-listed waste package. Check before removing if unsure."
+ },
+ {
+  "package": "com.samsung.android.bixby.wakeup",
+  "category": "safe",
+  "reason": "User-listed waste package. Check before removing if unsure."
+ },
+ {
+  "package": "com.samsung.android.bixbyvision.framework",
+  "category": "safe",
+  "reason": "User-listed waste package. Check before removing if unsure."
+ },
+ {
+  "package": "com.samsung.android.brightnessbackupservice",
+  "category": "safe",
+  "reason": "User-listed waste package. Check before removing if unsure."
+ },
+ {
+  "package": "com.samsung.android.callbgprovider",
+  "category": "safe",
+  "reason": "User-listed waste package. Check before removing if unsure."
+ },
+ {
+  "package": "com.samsung.android.cameraxservice",
+  "category": "safe",
+  "reason": "User-listed waste package. Check before removing if unsure."
+ },
+ {
+  "package": "com.samsung.android.carkey",
+  "category": "safe",
+  "reason": "User-listed waste package. Check before removing if unsure."
+ },
+ {
+  "package": "com.samsung.android.da.daagent",
+  "category": "safe",
+  "reason": "User-listed waste package. Check before removing if unsure."
+ },
+ {
+  "package": "com.samsung.android.dbsc",
+  "category": "safe",
+  "reason": "User-listed waste package. Check before removing if unsure."
+ },
+ {
+  "package": "com.samsung.android.dck.timesync",
+  "category": "safe",
+  "reason": "User-listed waste package. Check before removing if unsure."
+ },
+ {
+  "package": "com.samsung.android.dialer",
+  "category": "safe",
+  "reason": "User-listed waste package. Check before removing if unsure."
+ },
+ {
+  "package": "com.samsung.android.dqagent",
+  "category": "safe",
+  "reason": "User-listed waste package. Check before removing if unsure."
+ },
+ {
+  "package": "com.samsung.android.dsms",
+  "category": "safe",
+  "reason": "User-listed waste package. Check before removing if unsure."
+ },
+ {
+  "package": "com.samsung.android.dynamiclock",
+  "category": "safe",
+  "reason": "User-listed waste package. Check before removing if unsure."
+ },
+ {
+  "package": "com.samsung.android.easysetup",
+  "category": "safe",
+  "reason": "User-listed waste package. Check before removing if unsure."
+ },
+ {
+  "package": "com.samsung.android.fast",
+  "category": "safe",
+  "reason": "User-listed waste package. Check before removing if unsure."
+ },
+ {
+  "package": "com.samsung.android.forest",
+  "category": "safe",
+  "reason": "User-listed waste package. Check before removing if unsure."
+ },
+ {
+  "package": "com.samsung.android.game.gametools",
+  "category": "safe",
+  "reason": "User-listed waste package. Check before removing if unsure."
+ },
+ {
+  "package": "com.samsung.android.globalpostprocmgr",
+  "category": "safe",
+  "reason": "User-listed waste package. Check before removing if unsure."
+ },
+ {
+  "package": "com.samsung.android.gru",
+  "category": "safe",
+  "reason": "User-listed waste package. Check before removing if unsure."
+ },
+ {
+  "package": "com.samsung.android.hdmapp",
+  "category": "safe",
+  "reason": "User-listed waste package. Check before removing if unsure."
+ },
+ {
+  "package": "com.samsung.android.hwresourceshare",
+  "category": "safe",
+  "reason": "User-listed waste package. Check before removing if unsure."
+ },
+ {
+  "package": "com.samsung.android.hwresourceshare.storage",
+  "category": "safe",
+  "reason": "User-listed waste package. Check before removing if unsure."
+ },
+ {
+  "package": "com.samsung.android.inputshare",
+  "category": "safe",
+  "reason": "User-listed waste package. Check before removing if unsure."
+ },
+ {
+  "package": "com.samsung.android.intellivoiceservice",
+  "category": "safe",
+  "reason": "User-listed waste package. Check before removing if unsure."
+ },
+ {
+  "package": "com.samsung.android.ipsgeofence",
+  "category": "safe",
+  "reason": "User-listed waste package. Check before removing if unsure."
+ },
+ {
+  "package": "com.samsung.android.kidsinstaller",
+  "category": "safe",
+  "reason": "User-listed waste package. Check before removing if unsure."
+ },
+ {
+  "package": "com.samsung.android.knox.analytics.uploader",
+  "category": "safe",
+  "reason": "User-listed waste package. Check before removing if unsure."
+ },
+ {
+  "package": "com.samsung.android.knox.attestation",
+  "category": "safe",
+  "reason": "User-listed waste package. Check before removing if unsure."
+ },
+ {
+  "package": "com.samsung.android.knox.containercore",
+  "category": "safe",
+  "reason": "User-listed waste package. Check before removing if unsure."
+ },
+ {
+  "package": "com.samsung.android.knox.kpecore",
+  "category": "safe",
+  "reason": "User-listed waste package. Check before removing if unsure."
+ },
+ {
+  "package": "com.samsung.android.knox.mpos",
+  "category": "safe",
+  "reason": "User-listed waste package. Check before removing if unsure."
+ },
+ {
+  "package": "com.samsung.android.knox.pushmanager",
+  "category": "safe",
+  "reason": "User-listed waste package. Check before removing if unsure."
+ },
+ {
+  "package": "com.samsung.android.knox.zt.framework",
+  "category": "safe",
+  "reason": "User-listed waste package. Check before removing if unsure."
+ },
+ {
+  "package": "com.samsung.android.mapsagent",
+  "category": "safe",
+  "reason": "User-listed waste package. Check before removing if unsure."
+ },
+ {
+  "package": "com.samsung.android.mcfds",
+  "category": "safe",
+  "reason": "User-listed waste package. Check before removing if unsure."
+ },
+ {
+  "package": "com.samsung.android.mcfserver",
+  "category": "safe",
+  "reason": "User-listed waste package. Check before removing if unsure."
+ },
+ {
+  "package": "com.samsung.android.mdecservice",
+  "category": "safe",
+  "reason": "User-listed waste package. Check before removing if unsure."
+ },
+ {
+  "package": "com.samsung.android.mdm",
+  "category": "safe",
+  "reason": "User-listed waste package. Check before removing if unsure."
+ },
+ {
+  "package": "com.samsung.android.mdx",
+  "category": "safe",
+  "reason": "User-listed waste package. Check before removing if unsure."
+ },
+ {
+  "package": "com.samsung.android.mdx.kit",
+  "category": "safe",
+  "reason": "User-listed waste package. Check before removing if unsure."
+ },
+ {
+  "package": "com.samsung.android.messaging",
+  "category": "safe",
+  "reason": "User-listed waste package. Check before removing if unsure."
+ },
+ {
+  "package": "com.samsung.android.mobileservice",
+  "category": "safe",
+  "reason": "User-listed waste package. Check before removing if unsure."
+ },
+ {
+  "package": "com.samsung.android.mocca",
+  "category": "safe",
+  "reason": "User-listed waste package. Check before removing if unsure."
+ },
+ {
+  "package": "com.samsung.android.mydevice",
+  "category": "safe",
+  "reason": "User-listed waste package. Check before removing if unsure."
+ },
+ {
+  "package": "com.samsung.android.net.wifi.wifiguider",
+  "category": "safe",
+  "reason": "User-listed waste package. Check before removing if unsure."
+ },
+ {
+  "package": "com.samsung.android.networkdiagnostic",
+  "category": "safe",
+  "reason": "User-listed waste package. Check before removing if unsure."
+ },
+ {
+  "package": "com.samsung.android.nfc",
+  "category": "safe",
+  "reason": "User-listed waste package. Check before removing if unsure."
+ },
+ {
+  "package": "com.samsung.android.privateaccesstokens",
+  "category": "safe",
+  "reason": "User-listed waste package. Check before removing if unsure."
+ },
+ {
+  "package": "com.samsung.android.provider.filterprovider",
+  "category": "safe",
+  "reason": "User-listed waste package. Check before removing if unsure."
+ },
+ {
+  "package": "com.samsung.android.rampart",
+  "category": "safe",
+  "reason": "User-listed waste package. Check before removing if unsure."
+ },
+ {
+  "package": "com.samsung.android.rubin.app",
+  "category": "safe",
+  "reason": "User-listed waste package. Check before removing if unsure."
+ },
+ {
+  "package": "com.samsung.android.samsungpass",
+  "category": "safe",
+  "reason": "User-listed waste package. Check before removing if unsure."
+ },
+ {
+  "package": "com.samsung.android.samsungpassautofill",
+  "category": "safe",
+  "reason": "User-listed waste package. Check before removing if unsure."
+ },
+ {
+  "package": "com.samsung.android.samsungpositioning",
+  "category": "safe",
+  "reason": "User-listed waste package. Check before removing if unsure."
+ },
+ {
+  "package": "com.samsung.android.scloud",
+  "category": "safe",
+  "reason": "User-listed waste package. Check before removing if unsure."
+ },
+ {
+  "package": "com.samsung.android.scpm",
+  "category": "safe",
+  "reason": "User-listed waste package. Check before removing if unsure."
+ },
+ {
+  "package": "com.samsung.android.sdk.handwriting",
+  "category": "safe",
+  "reason": "User-listed waste package. Check before removing if unsure."
+ },
+ {
+  "package": "com.samsung.android.sdm.config",
+  "category": "safe",
+  "reason": "User-listed waste package. Check before removing if unsure."
+ },
+ {
+  "package": "com.samsung.android.sead",
+  "category": "safe",
+  "reason": "User-listed waste package. Check before removing if unsure."
+ },
+ {
+  "package": "com.samsung.android.server.wifi.mobilewips",
+  "category": "safe",
+  "reason": "User-listed waste package. Check before removing if unsure."
+ },
+ {
+  "package": "com.samsung.android.service.peoplestripe",
+  "category": "safe",
+  "reason": "User-listed waste package. Check before removing if unsure."
+ },
+ {
+  "package": "com.samsung.android.service.stplatform",
+  "category": "safe",
+  "reason": "User-listed waste package. Check before removing if unsure."
+ },
+ {
+  "package": "com.samsung.android.service.tagservice",
+  "category": "safe",
+  "reason": "User-listed waste package. Check before removing if unsure."
+ },
+ {
+  "package": "com.samsung.android.shortcutbackupservice",
+  "category": "safe",
+  "reason": "User-listed waste package. Check before removing if unsure."
+ },
+ {
+  "package": "com.samsung.android.smartcallprovider",
+  "category": "safe",
+  "reason": "User-listed waste package. Check before removing if unsure."
+ },
+ {
+  "package": "com.samsung.android.smartface",
+  "category": "safe",
+  "reason": "User-listed waste package. Check before removing if unsure."
+ },
+ {
+  "package": "com.samsung.android.smartsuggestions",
+  "category": "safe",
+  "reason": "User-listed waste package. Check before removing if unsure."
+ },
+ {
+  "package": "com.samsung.android.smartswitchassistant",
+  "category": "safe",
+  "reason": "User-listed waste package. Check before removing if unsure."
+ },
+ {
+  "package": "com.samsung.android.spayfw",
+  "category": "safe",
+  "reason": "User-listed waste package. Check before removing if unsure."
+ },
+ {
+  "package": "com.samsung.android.sskds",
+  "category": "safe",
+  "reason": "User-listed waste package. Check before removing if unsure."
+ },
+ {
+  "package": "com.samsung.android.stickercenter",
+  "category": "safe",
+  "reason": "User-listed waste package. Check before removing if unsure."
+ },
+ {
+  "package": "com.samsung.android.svcagent",
+  "category": "safe",
+  "reason": "User-listed waste package. Check before removing if unsure."
+ },
+ {
+  "package": "com.samsung.android.themestore",
+  "category": "safe",
+  "reason": "User-listed waste package. Check before removing if unsure."
+ },
+ {
+  "package": "com.samsung.android.video",
+  "category": "safe",
+  "reason": "User-listed waste package. Check before removing if unsure."
+ },
+ {
+  "package": "com.samsung.android.vision.model",
+  "category": "safe",
+  "reason": "User-listed waste package. Check before removing if unsure."
+ },
+ {
+  "package": "com.samsung.android.visionintelligence",
+  "category": "safe",
+  "reason": "User-listed waste package. Check before removing if unsure."
+ },
+ {
+  "package": "com.samsung.android.visual.cloudcore",
+  "category": "safe",
+  "reason": "User-listed waste package. Check before removing if unsure."
+ },
+ {
+  "package": "com.samsung.android.vtcamerasettings",
+  "category": "safe",
+  "reason": "User-listed waste package. Check before removing if unsure."
+ },
+ {
+  "package": "com.samsung.android.wallpaper.live",
+  "category": "safe",
+  "reason": "User-listed waste package. Check before removing if unsure."
+ },
+ {
+  "package": "com.samsung.app.newtrim",
+  "category": "safe",
+  "reason": "User-listed waste package. Check before removing if unsure."
+ },
+ {
+  "package": "com.samsung.cmh",
+  "category": "safe",
+  "reason": "User-listed waste package. Check before removing if unsure."
+ },
+ {
+  "package": "com.samsung.faceservice",
+  "category": "safe",
+  "reason": "User-listed waste package. Check before removing if unsure."
+ },
+ {
+  "package": "com.samsung.gpuwatchapp",
+  "category": "safe",
+  "reason": "User-listed waste package. Check before removing if unsure."
+ },
+ {
+  "package": "com.samsung.ipservice",
+  "category": "safe",
+  "reason": "User-listed waste package. Check before removing if unsure."
+ },
+ {
+  "package": "com.samsung.knox.securefolder",
+  "category": "safe",
+  "reason": "User-listed waste package. Check before removing if unsure."
+ },
+ {
+  "package": "com.samsung.petservice",
+  "category": "safe",
+  "reason": "User-listed waste package. Check before removing if unsure."
+ },
+ {
+  "package": "com.samsung.safetyinformation",
+  "category": "safe",
+  "reason": "User-listed waste package. Check before removing if unsure."
+ },
+ {
+  "package": "com.samsung.sait.sohservice",
+  "category": "safe",
+  "reason": "User-listed waste package. Check before removing if unsure."
+ },
+ {
+  "package": "com.samsung.storyservice",
+  "category": "safe",
+  "reason": "User-listed waste package. Check before removing if unsure."
+ },
+ {
+  "package": "com.samsung.videoscan",
+  "category": "safe",
+  "reason": "User-listed waste package. Check before removing if unsure."
+ },
+ {
+  "package": "com.sec.android.CcInfo",
+  "category": "safe",
+  "reason": "User-listed waste package. Check before removing if unsure."
+ },
+ {
+  "package": "com.sec.android.RilServiceModeApp",
+  "category": "safe",
+  "reason": "User-listed waste package. Check before removing if unsure."
+ },
+ {
+  "package": "com.sec.android.app.SecSetupWizard",
+  "category": "safe",
+  "reason": "User-listed waste package. Check before removing if unsure."
+ },
+ {
+  "package": "com.sec.android.app.billing",
+  "category": "safe",
+  "reason": "User-listed waste package. Check before removing if unsure."
+ },
+ {
+  "package": "com.sec.android.app.bluetoothagent",
+  "category": "safe",
+  "reason": "User-listed waste package. Check before removing if unsure."
+ },
+ {
+  "package": "com.sec.android.app.camera",
+  "category": "safe",
+  "reason": "User-listed waste package. Check before removing if unsure."
+ },
+ {
+  "package": "com.sec.android.app.chromecustomizations",
+  "category": "safe",
+  "reason": "User-listed waste package. Check before removing if unsure."
+ },
+ {
+  "package": "com.sec.android.app.desktoplauncher",
+  "category": "safe",
+  "reason": "User-listed waste package. Check before removing if unsure."
+ },
+ {
+  "package": "com.sec.android.app.factorykeystring",
+  "category": "safe",
+  "reason": "User-listed waste package. Check before removing if unsure."
+ },
+ {
+  "package": "com.sec.android.app.hwmoduletest",
+  "category": "safe",
+  "reason": "User-listed waste package. Check before removing if unsure."
+ },
+ {
+  "package": "com.sec.android.app.magnifier",
+  "category": "safe",
+  "reason": "User-listed waste package. Check before removing if unsure."
+ },
+ {
+  "package": "com.sec.android.app.parser",
+  "category": "safe",
+  "reason": "User-listed waste package. Check before removing if unsure."
+ },
+ {
+  "package": "com.sec.android.app.qsfastpairoverlay",
+  "category": "safe",
+  "reason": "User-listed waste package. Check before removing if unsure."
+ },
+ {
+  "package": "com.sec.android.app.quicktool",
+  "category": "safe",
+  "reason": "User-listed waste package. Check before removing if unsure."
+ },
+ {
+  "package": "com.sec.android.app.samsungapps",
+  "category": "safe",
+  "reason": "User-listed waste package. Check before removing if unsure."
+ },
+ {
+  "package": "com.sec.android.app.servicemodeapp",
+  "category": "safe",
+  "reason": "User-listed waste package. Check before removing if unsure."
+ },
+ {
+  "package": "com.sec.android.app.setupwizardlegalprovider",
+  "category": "safe",
+  "reason": "User-listed waste package. Check before removing if unsure."
+ },
+ {
+  "package": "com.sec.android.app.soundalive",
+  "category": "safe",
+  "reason": "User-listed waste package. Check before removing if unsure."
+ },
+ {
+  "package": "com.sec.android.app.uwbtest",
+  "category": "safe",
+  "reason": "User-listed waste package. Check before removing if unsure."
+ },
+ {
+  "package": "com.sec.android.app.ve.vebgm",
+  "category": "safe",
+  "reason": "User-listed waste package. Check before removing if unsure."
+ },
+ {
+  "package": "com.sec.android.app.vepreload",
+  "category": "safe",
+  "reason": "User-listed waste package. Check before removing if unsure."
+ },
+ {
+  "package": "com.sec.android.app.wlantest",
+  "category": "safe",
+  "reason": "User-listed waste package. Check before removing if unsure."
+ },
+ {
+  "package": "com.sec.android.autodoodle.service",
+  "category": "safe",
+  "reason": "User-listed waste package. Check before removing if unsure."
+ },
+ {
+  "package": "com.sec.android.daemonapp",
+  "category": "safe",
+  "reason": "User-listed waste package. Check before removing if unsure."
+ },
+ {
+  "package": "com.sec.android.desktopmode.uiservice",
+  "category": "safe",
+  "reason": "User-listed waste package. Check before removing if unsure."
+ },
+ {
+  "package": "com.sec.android.easyMover",
+  "category": "safe",
+  "reason": "User-listed waste package. Check before removing if unsure."
+ },
+ {
+  "package": "com.sec.android.easyMover.Agent",
+  "category": "safe",
+  "reason": "User-listed waste package. Check before removing if unsure."
+ },
+ {
+  "package": "com.sec.android.easyonehand",
+  "category": "safe",
+  "reason": "User-listed waste package. Check before removing if unsure."
+ },
+ {
+  "package": "com.sec.android.gallery3d",
+  "category": "safe",
+  "reason": "User-listed waste package. Check before removing if unsure."
+ },
+ {
+  "package": "com.sec.android.iaft",
+  "category": "safe",
+  "reason": "User-listed waste package. Check before removing if unsure."
+ },
+ {
+  "package": "com.sec.android.llmpolicy",
+  "category": "safe",
+  "reason": "User-listed waste package. Check before removing if unsure."
+ },
+ {
+  "package": "com.sec.android.mimage.avatarstickers",
+  "category": "safe",
+  "reason": "User-listed waste package. Check before removing if unsure."
+ },
+ {
+  "package": "com.sec.android.mimage.photoretouching",
+  "category": "safe",
+  "reason": "User-listed waste package. Check before removing if unsure."
+ },
+ {
+  "package": "com.sec.android.provider.badge",
+  "category": "safe",
+  "reason": "User-listed waste package. Check before removing if unsure."
+ },
+ {
+  "package": "com.sec.android.smartfpsadjuster",
+  "category": "safe",
+  "reason": "User-listed waste package. Check before removing if unsure."
+ },
+ {
+  "package": "com.sec.android.widgetapp.easymodecontactswidget",
+  "category": "safe",
+  "reason": "User-listed waste package. Check before removing if unsure."
+ },
+ {
+  "package": "com.sec.app.RilErrorNotifier",
+  "category": "safe",
+  "reason": "User-listed waste package. Check before removing if unsure."
+ },
+ {
+  "package": "com.sec.bcservice",
+  "category": "safe",
+  "reason": "User-listed waste package. Check before removing if unsure."
+ },
+ {
+  "package": "com.sec.epdgtestapp",
+  "category": "safe",
+  "reason": "User-listed waste package. Check before removing if unsure."
+ },
+ {
+  "package": "com.sec.facatfunction",
+  "category": "safe",
+  "reason": "User-listed waste package. Check before removing if unsure."
+ },
+ {
+  "package": "com.sec.factory.camera",
+  "category": "safe",
+  "reason": "User-listed waste package. Check before removing if unsure."
+ },
+ {
+  "package": "com.sec.imslogger",
+  "category": "safe",
+  "reason": "User-listed waste package. Check before removing if unsure."
+ },
+ {
+  "package": "com.sec.location.nfwlocationprivacy",
+  "category": "safe",
+  "reason": "User-listed waste package. Check before removing if unsure."
+ },
+ {
+  "package": "com.sec.modem.settings",
+  "category": "safe",
+  "reason": "User-listed waste package. Check before removing if unsure."
+ },
+ {
+  "package": "com.sec.phone",
+  "category": "safe",
+  "reason": "User-listed waste package. Check before removing if unsure."
+ },
+ {
+  "package": "com.sec.spp.push",
+  "category": "safe",
+  "reason": "User-listed waste package. Check before removing if unsure."
+ },
+ {
+  "package": "com.sec.unifiedwfc",
+  "category": "safe",
+  "reason": "User-listed waste package. Check before removing if unsure."
+ },
+ {
+  "package": "com.sec.usbsettings",
+  "category": "safe",
+  "reason": "User-listed waste package. Check before removing if unsure."
+ },
+ {
+  "package": "com.sec.vsim.ericssonnsds.webapp",
+  "category": "safe",
+  "reason": "User-listed waste package. Check before removing if unsure."
+ },
+ {
+  "package": "com.sem.factoryapp",
+  "category": "safe",
+  "reason": "User-listed waste package. Check before removing if unsure."
+ },
+ {
+  "package": "com.skms.android.agent",
+  "category": "safe",
+  "reason": "User-listed waste package. Check before removing if unsure."
+ },
+ {
+  "package": "com.swiftkey.swiftkeyconfigurator",
+  "category": "safe",
+  "reason": "User-listed waste package. Check before removing if unsure."
+ },
+ {
+  "package": "com.tencent.soter.soterserver",
+  "category": "safe",
+  "reason": "User-listed waste package. Check before removing if unsure."
+ },
+ {
+  "package": "com.touchtype.swiftkey",
+  "category": "safe",
+  "reason": "User-listed waste package. Check before removing if unsure."
+ },
+ {
+  "package": "com.wsomacp",
+  "category": "safe",
+  "reason": "User-listed waste package. Check before removing if unsure."
+ },
+ {
+  "package": "org.ifaa.aidl.manager",
+  "category": "safe",
+  "reason": "User-listed waste package. Check before removing if unsure."
+ },
+ {
+  "package": "com.miui.systemadserver",
+  "category": "safe",
+  "reason": "User-listed Xiaomi bloat package. Check before removing if unsure."
+ },
+ {
+  "package": "com.xiaomi.glance",
+  "category": "safe",
+  "reason": "User-listed Xiaomi bloat package. Check before removing if unsure."
+ },
+ {
+  "package": "com.xiaomi.glance.internet",
+  "category": "safe",
+  "reason": "User-listed Xiaomi bloat package. Check before removing if unsure."
+ },
+ {
+  "package": "com.heytap.habit",
+  "category": "safe",
+  "reason": "User-listed OPPO/Realme bloat package. Check before removing if unsure."
+ },
+ {
+  "package": "com.oplus.statisticsubs",
+  "category": "safe",
+  "reason": "User-listed OPPO/Realme bloat package. Check before removing if unsure."
+ },
+ {
+  "package": "com.realme.gamespaceui",
+  "category": "safe",
+  "reason": "User-listed OPPO/Realme bloat package. Check before removing if unsure."
+ },
+ {
+  "package": "com.oneplus.ocloud",
+  "category": "safe",
+  "reason": "User-listed OnePlus bloat package. Check before removing if unsure."
+ },
+ {
+  "package": "com.oneplus.healthservice",
+  "category": "safe",
+  "reason": "User-listed OnePlus bloat package. Check before removing if unsure."
+ },
+ {
+  "package": "com.oneplus.weather",
+  "category": "safe",
+  "reason": "User-listed OnePlus bloat package. Check before removing if unsure."
+ },
+ {
+  "package": "com.oneplus.community",
+  "category": "safe",
+  "reason": "User-listed OnePlus bloat package. Check before removing if unsure."
+ },
+ {
+  "package": "com.vivo.video",
+  "category": "safe",
+  "reason": "User-listed Vivo bloat package. Check before removing if unsure."
+ },
+ {
+  "package": "com.vivo.music",
+  "category": "safe",
+  "reason": "User-listed Vivo bloat package. Check before removing if unsure."
+ },
+ {
+  "package": "com.vivo.childrenmode",
+  "category": "safe",
+  "reason": "User-listed Vivo bloat package. Check before removing if unsure."
+ },
+ {
+  "package": "com.vivo.website",
+  "category": "safe",
+  "reason": "User-listed Vivo bloat package. Check before removing if unsure."
+ },
+ {
+  "package": "com.vivo.analytics",
+  "category": "safe",
+  "reason": "User-listed Vivo bloat package. Check before removing if unsure."
+ },
+ {
+  "package": "com.motorola.ccc",
+  "category": "safe",
+  "reason": "User-listed Motorola/Lenovo bloat package. Check before removing if unsure."
+ },
+ {
+  "package": "com.lenovo.anyshare.gps",
+  "category": "safe",
+  "reason": "User-listed Motorola/Lenovo bloat package. Check before removing if unsure."
+ },
+ {
+  "package": "com.huawei.android.themecenter",
+  "category": "safe",
+  "reason": "User-listed Huawei/Honor bloat package. Check before removing if unsure."
+ },
+ {
+  "package": "com.hihonor.browser",
+  "category": "safe",
+  "reason": "User-listed Huawei/Honor bloat package. Check before removing if unsure."
+ },
+ {
+  "package": "com.hihonor.gamecenter",
+  "category": "safe",
+  "reason": "User-listed Huawei/Honor bloat package. Check before removing if unsure."
+ },
+ {
+  "package": "com.hihonor.wallet",
+  "category": "safe",
+  "reason": "User-listed Huawei/Honor bloat package. Check before removing if unsure."
+ },
+ {
+  "package": "com.transsion.appstore",
+  "category": "safe",
+  "reason": "User-listed Tecno/Infinix bloat package. Check before removing if unsure."
+ },
+ {
+  "package": "com.transsion.theme",
+  "category": "safe",
+  "reason": "User-listed Tecno/Infinix bloat package. Check before removing if unsure."
+ },
+ {
+  "package": "com.transsion.weather",
+  "category": "safe",
+  "reason": "User-listed Tecno/Infinix bloat package. Check before removing if unsure."
+ },
+ {
+  "package": "com.transsion.hub",
+  "category": "safe",
+  "reason": "User-listed Tecno/Infinix bloat package. Check before removing if unsure."
+ },
+ {
+  "package": "com.transsion.xclub",
+  "category": "safe",
+  "reason": "User-listed Tecno/Infinix bloat package. Check before removing if unsure."
+ },
+ {
+  "package": "com.transsion.gamecenter",
+  "category": "safe",
+  "reason": "User-listed Tecno/Infinix bloat package. Check before removing if unsure."
+ },
+ {
+  "package": "com.transsion.gallery",
+  "category": "safe",
+  "reason": "User-listed Tecno/Infinix bloat package. Check before removing if unsure."
+ },
+ {
+  "package": "com.transsion.filemanager",
+  "category": "safe",
+  "reason": "User-listed Tecno/Infinix bloat package. Check before removing if unsure."
+ },
+ {
+  "package": "com.infinix.xclub",
+  "category": "safe",
+  "reason": "User-listed Tecno/Infinix bloat package. Check before removing if unsure."
+ },
+ {
+  "package": "com.infinix.appstore",
+  "category": "safe",
+  "reason": "User-listed Tecno/Infinix bloat package. Check before removing if unsure."
+ },
+ {
+  "package": "com.infinix.theme",
+  "category": "safe",
+  "reason": "User-listed Tecno/Infinix bloat package. Check before removing if unsure."
+ },
+ {
+  "package": "com.infinix.weather",
+  "category": "safe",
+  "reason": "User-listed Tecno/Infinix bloat package. Check before removing if unsure."
+ },
+ {
+  "package": "com.infinix.magicshow",
+  "category": "safe",
+  "reason": "User-listed Tecno/Infinix bloat package. Check before removing if unsure."
+ },
+ {
+  "package": "com.tecno.xclub",
+  "category": "safe",
+  "reason": "User-listed Tecno/Infinix bloat package. Check before removing if unsure."
+ },
+ {
+  "package": "com.tecno.appstore",
+  "category": "safe",
+  "reason": "User-listed Tecno/Infinix bloat package. Check before removing if unsure."
+ },
+ {
+  "package": "com.tecno.theme",
+  "category": "safe",
+  "reason": "User-listed Tecno/Infinix bloat package. Check before removing if unsure."
+ },
+ {
+  "package": "com.tecno.weather",
+  "category": "safe",
+  "reason": "User-listed Tecno/Infinix bloat package. Check before removing if unsure."
+ },
+ {
+  "package": "com.asus.appmarket",
+  "category": "safe",
+  "reason": "User-listed ASUS bloat package. Check before removing if unsure."
+ },
+ {
+  "package": "com.asus.browser",
+  "category": "safe",
+  "reason": "User-listed ASUS bloat package. Check before removing if unsure."
+ },
+ {
+  "package": "com.asus.music",
+  "category": "safe",
+  "reason": "User-listed ASUS bloat package. Check before removing if unsure."
+ },
+ {
+  "package": "com.asus.weather",
+  "category": "safe",
+  "reason": "User-listed ASUS bloat package. Check before removing if unsure."
+ },
+ {
+  "package": "com.asus.gamecenter",
+  "category": "safe",
+  "reason": "User-listed ASUS bloat package. Check before removing if unsure."
+ },
+ {
+  "package": "com.asus.zenui",
+  "category": "safe",
+  "reason": "User-listed ASUS bloat package. Check before removing if unsure."
+ },
+ {
+  "package": "com.sonyericsson.video",
+  "category": "safe",
+  "reason": "User-listed Sony bloat package. Check before removing if unsure."
+ },
+ {
+  "package": "com.sonymobile.premiumview",
+  "category": "safe",
+  "reason": "User-listed Sony bloat package. Check before removing if unsure."
+ },
+ {
+  "package": "com.sonymobile.moviecreator",
+  "category": "safe",
+  "reason": "User-listed Sony bloat package. Check before removing if unsure."
+ },
+ {
+  "package": "com.sonymobile.recommendations",
+  "category": "safe",
+  "reason": "User-listed Sony bloat package. Check before removing if unsure."
+ },
+ {
+  "package": "com.sonymobile.usage",
+  "category": "safe",
+  "reason": "User-listed Sony bloat package. Check before removing if unsure."
+ },
+ {
+  "package": "com.tcl.browser",
+  "category": "safe",
+  "reason": "User-listed TCL/ZTE/Nubia bloat package. Check before removing if unsure."
+ },
+ {
+  "package": "com.tcl.gamecenter",
+  "category": "safe",
+  "reason": "User-listed TCL/ZTE/Nubia bloat package. Check before removing if unsure."
+ },
+ {
+  "package": "com.tcl.theme",
+  "category": "safe",
+  "reason": "User-listed TCL/ZTE/Nubia bloat package. Check before removing if unsure."
+ },
+ {
+  "package": "com.tcl.weather",
+  "category": "safe",
+  "reason": "User-listed TCL/ZTE/Nubia bloat package. Check before removing if unsure."
+ },
+ {
+  "package": "com.tct.gallery",
+  "category": "safe",
+  "reason": "User-listed TCL/ZTE/Nubia bloat package. Check before removing if unsure."
+ },
+ {
+  "package": "com.tct.filemanager",
+  "category": "safe",
+  "reason": "User-listed TCL/ZTE/Nubia bloat package. Check before removing if unsure."
+ },
+ {
+  "package": "com.zte.browser",
+  "category": "safe",
+  "reason": "User-listed TCL/ZTE/Nubia bloat package. Check before removing if unsure."
+ },
+ {
+  "package": "com.zte.music",
+  "category": "safe",
+  "reason": "User-listed TCL/ZTE/Nubia bloat package. Check before removing if unsure."
+ },
+ {
+  "package": "com.zte.gamecenter",
+  "category": "safe",
+  "reason": "User-listed TCL/ZTE/Nubia bloat package. Check before removing if unsure."
+ },
+ {
+  "package": "com.zte.neopower",
+  "category": "safe",
+  "reason": "User-listed TCL/ZTE/Nubia bloat package. Check before removing if unsure."
+ },
+ {
+  "package": "com.nubia.browser",
+  "category": "safe",
+  "reason": "User-listed TCL/ZTE/Nubia bloat package. Check before removing if unsure."
+ },
+ {
+  "package": "com.nubia.gamecenter",
+  "category": "safe",
+  "reason": "User-listed TCL/ZTE/Nubia bloat package. Check before removing if unsure."
+ },
+ {
+  "package": "com.nubia.theme",
+  "category": "safe",
+  "reason": "User-listed TCL/ZTE/Nubia bloat package. Check before removing if unsure."
+ },
+ {
+  "package": "com.opera.browser",
+  "category": "safe",
+  "reason": "User-listed common preload app. Check before removing if unsure."
+ },
+ {
+  "package": "com.ss.android.ugc.trill",
+  "category": "safe",
+  "reason": "User-listed common preload app. Check before removing if unsure."
+ },
+ {
+  "package": "com.twitter.android",
+  "category": "safe",
+  "reason": "User-listed common preload app. Check before removing if unsure."
+ },
+ {
+  "package": "com.snapchat.android",
+  "category": "safe",
+  "reason": "User-listed common preload app. Check before removing if unsure."
+ },
+ {
+  "package": "com.miui.miwallpaper.snowmountain",
+  "category": "safe",
+  "reason": "User-listed additional xiaomi package. Check before removing if unsure."
+ },
+ {
+  "package": "com.samsung.android.app.ringtoneBR",
+  "category": "safe",
+  "reason": "User-listed additional samsung package. Check before removing if unsure."
+ },
+ {
+  "package": "com.samsung.android.app.selfmotion",
+  "category": "safe",
+  "reason": "User-listed additional samsung package. Check before removing if unsure."
+ },
+ {
+  "package": "com.samsung.android.app.camera.sticker.facearavatar",
+  "category": "safe",
+  "reason": "User-listed additional samsung package. Check before removing if unsure."
+ },
+ {
+  "package": "com.samsung.android.app.shealth",
+  "category": "safe",
+  "reason": "User-listed additional samsung package. Check before removing if unsure."
+ },
+ {
+  "package": "com.samsung.android.app.samsungapps",
+  "category": "safe",
+  "reason": "User-listed additional samsung package. Check before removing if unsure."
+ },
+ {
+  "package": "com.samsung.android.app.samsungmembers",
+  "category": "safe",
+  "reason": "User-listed additional samsung package. Check before removing if unsure."
+ },
+ {
+  "package": "com.samsung.android.app.samsungpass",
+  "category": "safe",
+  "reason": "User-listed additional samsung package. Check before removing if unsure."
+ },
+ {
+  "package": "com.samsung.android.app.samsungwallet",
+  "category": "safe",
+  "reason": "User-listed additional samsung package. Check before removing if unsure."
+ },
+ {
+  "package": "com.samsung.android.app.samsungpay",
+  "category": "safe",
+  "reason": "User-listed additional samsung package. Check before removing if unsure."
+ },
+ {
+  "package": "com.samsung.android.app.shareaccessibility",
+  "category": "safe",
+  "reason": "User-listed additional samsung package. Check before removing if unsure."
+ },
+ {
+  "package": "com.samsung.android.app.clipboard",
+  "category": "safe",
+  "reason": "User-listed additional samsung package. Check before removing if unsure."
+ },
+ {
+  "package": "com.oplus.gameservice",
+  "category": "safe",
+  "reason": "User-listed additional oppo package. Check before removing if unsure."
+ },
+ {
+  "package": "com.oplus.videoeditor",
+  "category": "safe",
+  "reason": "User-listed additional oppo package. Check before removing if unsure."
+ },
+ {
+  "package": "com.oppo.community",
+  "category": "safe",
+  "reason": "User-listed additional oppo package. Check before removing if unsure."
+ },
+ {
+  "package": "com.oppo.reader",
+  "category": "safe",
+  "reason": "User-listed additional oppo package. Check before removing if unsure."
+ },
+ {
+  "package": "com.oppo.store",
+  "category": "safe",
+  "reason": "User-listed additional oppo package. Check before removing if unsure."
+ },
+ {
+  "package": "com.realmecomm.app",
+  "category": "safe",
+  "reason": "User-listed additional oppo package. Check before removing if unsure."
+ },
+ {
+  "package": "com.vivo.livewallpaper",
+  "category": "safe",
+  "reason": "User-listed additional vivo package. Check before removing if unsure."
+ },
+ {
+  "package": "com.vivo.translator",
+  "category": "safe",
+  "reason": "User-listed additional vivo package. Check before removing if unsure."
+ },
+ {
+  "package": "com.vivo.widget.calendar",
+  "category": "safe",
+  "reason": "User-listed additional vivo package. Check before removing if unsure."
+ },
+ {
+  "package": "com.vivo.widget.clock",
+  "category": "safe",
+  "reason": "User-listed additional vivo package. Check before removing if unsure."
+ },
+ {
+  "package": "com.iqoo.gameassistant",
+  "category": "safe",
+  "reason": "User-listed additional vivo package. Check before removing if unsure."
+ }
+]

@@ -1,0 +1,10 @@
+[
+  {"package": "com.samsung.android.bixby.agent", "category": "careful", "reason": "Bixby assistant. Remove only if you never use Bixby."},
+  {"package": "com.samsung.android.game.gamelauncher", "category": "careful", "reason": "Samsung Game Launcher hub."},
+  {"package": "com.enhance.games.service", "category": "safe", "reason": "Game optimizing service / gaming ads."},
+  {"package": "com.samsung.android.ambience", "category": "safe", "reason": "Wallpaper/ambience service."},
+  {"package": "com.samsung.android.app.galaxyfinder", "category": "careful", "reason": "Galaxy Finder search app."},
+  {"package": "com.samsung.android.sfinder", "category": "careful", "reason": "Finder quick-search app."},
+  {"package": "com.sec.android.app.samsungapps", "category": "careful", "reason": "Galaxy Store. Keep if you update Samsung apps from it."},
+  {"package": "com.samsung.android.visionintelligence", "category": "careful", "reason": "Vision Intelligence (camera AI features)."}
+]

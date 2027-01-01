@@ -1,0 +1,6 @@
+[
+  {"package": "com.vivo.gamecenter", "category": "safe", "reason": "Vivo Game Center / trial games hub."},
+  {"package": "com.vivo.wallet", "category": "careful", "reason": "Vivo Wallet. Remove only if unused."},
+  {"package": "com.iqoo.secure", "category": "careful", "reason": "iQOO security component."},
+  {"package": "com.vivo.assistant", "category": "careful", "reason": "Vivo smart assistant."}
+]

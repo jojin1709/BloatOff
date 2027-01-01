@@ -1,0 +1,16 @@
+# Local user data — never publish (contains your phone IPs, scan history, backups)
+bloats.db
+last_wifi.json
+
+# Downloaded tools / build output
+platform-tools/
+dist/
+build/
+*.spec
+
+# Python cache
+__pycache__/
+*.pyc
+
+# Test screenshots
+tests/*.png

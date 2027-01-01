@@ -1,0 +1,6 @@
+[
+  {"package": "com.oppo.gamecenter", "category": "safe", "reason": "Oppo/Realme Game Center hub."},
+  {"package": "com.coloros.gallery3d", "category": "careful", "reason": "Oppo gallery. Remove only if using Google Photos."},
+  {"package": "com.oplus.pantanal.ums", "category": "careful", "reason": "Oplus Pantanal smart service."},
+  {"package": "com.realme.gamecenter", "category": "safe", "reason": "Realme Game Center hub."}
+]
