@@ -34,8 +34,9 @@ then — only when you press Smart Select and confirm the prompt — BloatOff
 sends the following to **your chosen provider only**:
 
 - Your request text, and
-- The list of *tickable* apps (package name, label, size, tag) — active
-  SAFE/CAREFUL apps that are not locked
+- The list of *tickable* apps (package name, label, size, tag, and the
+  app's short database description) — active SAFE/CAREFUL apps that are
+  not locked
 
 Protected/"MY APP" apps, locked essentials, device model/serials, and
 your other files are **never** sent. The provider sees whatever its own

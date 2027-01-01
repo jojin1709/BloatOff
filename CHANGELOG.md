@@ -3,6 +3,13 @@
 All notable changes to BloatOff. Versions follow git tags (`vX.Y.Z`);
 the in-app updater compares against these tags.
 
+## v1.2.3 — 2027-01-02
+
+- AI Smart Select now shows its work: the provider receives each app's
+  database description, answers with a per-app explanation, and the
+  suggestions open in a review dialog (untick/filter before ticking)
+- "All junk/bloat" requests now include CAREFUL apps, not just SAFE
+
 ## v1.2.2 — 2027-01-02
 
 - AI Smart Select no longer freezes the UI: BYOK requests run on a

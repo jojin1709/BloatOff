@@ -111,7 +111,9 @@ def select_by_intent(apps, text):
 
 def _matches(app, hay, intent):
     if intent["all_safe"]:
-        return app.category == "safe"
+        # "all junk/bloat" = every tickable waste app (SAFE and CAREFUL);
+        # locked/protected filtering still happens in select_by_intent.
+        return app.category in ("safe", "careful")
     size_ok = intent["min_kb"] is None or app.size_kb >= intent["min_kb"]
     if not size_ok:
         return False

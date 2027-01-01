@@ -511,7 +511,8 @@ class IntentSelectTests(unittest.TestCase):
         from intent_select import select_by_intent
         sel, _s = select_by_intent(self._apps(), "remove all safe bloat")
         self.assertTrue(sel)
-        self.assertTrue(all(a.category == "safe" and not a.locked for a in sel))
+        # "all junk/bloat" = every tickable waste app (SAFE and CAREFUL), never locked
+        self.assertTrue(all(a.category in ("safe", "careful") and not a.locked for a in sel))
 
 
 class VersionAndExportTests(unittest.TestCase):
@@ -576,6 +577,14 @@ class AiSelectTests(unittest.TestCase):
         self.assertEqual(parse_picks("try com.example.other maybe", valid),
                          ["com.example.other"])
         self.assertEqual(parse_picks("no idea", valid), [])
+
+    def test_parse_ai_response_objects_with_why(self):
+        from ai_select import parse_ai_response
+        valid = ["com.example.game", "com.example.other"]
+        text = ('[{"package": "com.example.game", "why": "A game you never open"}, '
+                '{"package": "com.evil.fake", "why": "nope"}]')
+        self.assertEqual(parse_ai_response(text, valid),
+                         [("com.example.game", "A game you never open")])
 
     def test_ai_select_openai_shape_validates_picks(self):
         from ai_select import ai_select

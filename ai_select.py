@@ -47,46 +47,58 @@ def build_candidates(apps):
             "label": a.pretty_label(),
             "size_mb": round(a.size_kb / 1024, 1),
             "tag": a.category.upper(),
+            "reason": (a.reason or "")[:140],
         })
     return out
 
 
 def build_prompt(request, candidates):
     lines = "\n".join(
-        f"- {c['package']} | {c['label']} | {c['size_mb']} MB | {c['tag']}" for c in candidates)
-    system = ("You select Android bloatware to remove. Reply with ONLY a JSON array of package "
-              "name strings chosen from the candidate list — no prose, no markdown. "
+        f"- {c['package']} | {c['label']} | {c['size_mb']} MB | {c['tag']} | {c.get('reason', '')}"
+        for c in candidates)
+    system = ("You select Android bloatware to remove. Reply with ONLY a JSON array of objects "
+              '{"package": "<exact package name>", "why": "<one short plain-English sentence: '
+              'what this service does and why it matches the request>"} '
+              "chosen from the candidate list — no prose outside the JSON, no markdown. "
               "Only include apps the user clearly wants gone. When unsure, leave the app out.")
-    user = f"User request: {request}\n\nCandidate apps (package | label | size | tag):\n{lines}"
+    user = f"User request: {request}\n\nCandidate apps (package | label | size | tag | description):\n{lines}"
     return system, user
 
 
 def parse_picks(text, valid_packages):
     """Extract suggested package names from model output; keep only valid ones."""
+    return [pkg for pkg, _why in parse_ai_response(text, valid_packages)]
+
+
+def parse_ai_response(text, valid_packages):
+    """Parse the model reply into [(package, why)] — accepts the requested
+    [{"package": ..., "why": ...}] objects as well as plain string arrays.
+    Only validated candidate packages survive."""
     valid = set(valid_packages)
-    picks = []
+    out = []
     candidate_text = text or ""
-    # preferred: a JSON array anywhere in the reply
-    m = re.search(r"\[[^\]]*\]", candidate_text, re.S)
+    m = re.search(r"\[.*\]", candidate_text, re.S)
     if m:
         try:
             arr = json.loads(m.group(0))
             if isinstance(arr, list):
                 for item in arr:
-                    name = str(item).strip()
-                    if name in valid and name not in picks:
-                        picks.append(name)
-                if picks:
-                    return picks
+                    if isinstance(item, dict):
+                        name = str(item.get("package", "")).strip()
+                        why = str(item.get("why", "")).strip()
+                    else:
+                        name, why = str(item).strip(), ""
+                    if name in valid and name not in [p for p, _w in out]:
+                        out.append((name, why))
+                if out:
+                    return out
         except (ValueError, TypeError):
             pass
-    # fallback: any valid package name mentioned verbatim, in order
-    found = []
     for match in re.finditer(r"[a-zA-Z][a-zA-Z0-9_]*(?:\.[a-zA-Z0-9_]+)+", candidate_text):
         name = match.group(0)
-        if name in valid and name not in found:
-            found.append(name)
-    return found
+        if name in valid and name not in [p for p, _w in out]:
+            out.append((name, ""))
+    return out
 
 
 def _default_post_json(url, headers, payload, timeout=20):
@@ -145,6 +157,8 @@ def ai_select(apps, request, cfg, post_json=None):
     system, user = build_prompt(request, candidates)
     text = call_provider(cfg, system, user, post_json=post_json)
     by_pkg = {a.package: a for a in apps}
-    picks = parse_picks(text, [c["package"] for c in candidates])
-    selected = [by_pkg[p] for p in picks if p in by_pkg]
-    return selected, {"candidates_sent": len(candidates), "raw_reply": (text or "")[:400]}
+    parsed = parse_ai_response(text, [c["package"] for c in candidates])
+    selected = [by_pkg[p] for p, _w in parsed if p in by_pkg]
+    why_map = {p: w for p, w in parsed if p in by_pkg}
+    return selected, {"candidates_sent": len(candidates), "raw_reply": (text or "")[:400],
+                      "why": why_map}

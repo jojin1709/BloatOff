@@ -13,7 +13,7 @@ from PySide6.QtWidgets import (
 from classifier import BloatDB, brand_key_from
 from storage import Store
 
-APP_VERSION = "1.2.2"  # keep in sync with packaging/BloatOff.iss MyAppVersion and git tag
+APP_VERSION = "1.2.3"  # keep in sync with packaging/BloatOff.iss MyAppVersion and git tag
 
 ACCENT = "#f59e0b"
 GREEN = "#38bdf8"  # SAFE tag now sky, not green (user: no green theme)
@@ -727,7 +727,7 @@ class DetectWorker(QThread):
 
 class AiSelectWorker(QThread):
     """BYOK AI request on a background thread — the UI never freezes on the network."""
-    done = Signal(object)   # validated pick list
+    done = Signal(object, object)   # validated picks, {package: why}
     failed = Signal(str)
 
     def __init__(self, apps, text, cfg, parent=None):
@@ -739,12 +739,57 @@ class AiSelectWorker(QThread):
     def run(self):
         from ai_select import AiError, ai_select
         try:
-            picks, _info = ai_select(self.apps, self.text, self.cfg)
-            self.done.emit(picks)
+            picks, info = ai_select(self.apps, self.text, self.cfg)
+            self.done.emit(picks, (info or {}).get("why", {}))
         except AiError as e:
             self.failed.emit(str(e))
         except Exception as e:  # noqa: BLE001
             self.failed.emit(str(e))
+
+
+class AiReviewDialog(QDialog):
+    """Shows the AI's answer per app — what it does and why it was picked —
+    so the user can untick/filter before anything gets ticked."""
+
+    def __init__(self, picks, why_map, provider_label, request, parent=None):
+        super().__init__(parent)
+        self.setWindowTitle("AI suggestions — review before ticking")
+        self.setWindowIcon(_app_icon())
+        self.resize(640, 520)
+        lay = QVBoxLayout(self)
+        lay.setContentsMargins(18, 16, 18, 16)
+        lay.setSpacing(12)
+        info = QLabel(f"<b>{provider_label}</b> matched <b>{len(picks)}</b> apps for "
+                      f"“{request}”. Each line says what the service does — untick anything you want to keep.")
+        info.setWordWrap(True)
+        info.setStyleSheet("color:#a3a3a3;")
+        lay.addWidget(info)
+        self.list = QListWidget()
+        for a in picks:
+            why = (why_map or {}).get(a.package, "") or (a.reason or "No description available.")
+            tag = "MY APP" if a.protected else a.category.upper()
+            text = f"{a.pretty_label()} — {why}  ({fmt_mb(a.size_kb)} · {tag})"
+            it = QListWidgetItem(text)
+            it.setData(Qt.UserRole, a.package)
+            it.setToolTip(a.package)
+            it.setFlags(it.flags() | Qt.ItemIsUserCheckable)
+            it.setCheckState(Qt.Checked)
+            self.list.addItem(it)
+        lay.addWidget(self.list, 1)
+        btns = QHBoxLayout()
+        btns.addStretch(1)
+        btn_keep = QPushButton("Keep built-in picks instead")
+        btn_keep.clicked.connect(self.reject)
+        btn_tick = QPushButton("Tick selected apps")
+        btn_tick.setObjectName("primary")
+        btn_tick.clicked.connect(self.accept)
+        btns.addWidget(btn_keep)
+        btns.addWidget(btn_tick)
+        lay.addLayout(btns)
+
+    def selected_packages(self):
+        return {self.list.item(i).data(Qt.UserRole) for i in range(self.list.count())
+                if self.list.item(i).checkState() == Qt.Checked}
 
 
 class _QrWorker(QThread):
@@ -1900,7 +1945,7 @@ class MainWindow(QMainWindow):
                 f"AI Smart Select is ON ({preset['label']}).\n\n"
                 f"It will send to {endpoint}:\n"
                 f"• Your request: \"{text}\"\n"
-                f"• {len(candidates)} tickable apps (package, label, size, tag)\n\n"
+                f"• {len(candidates)} tickable apps (package, label, size, tag, description)\n\n"
                 f"Protected/locked apps are NEVER sent. Nothing else leaves this PC.\n"
                 f"Continue?",
                 QMessageBox.Yes | QMessageBox.No, QMessageBox.Yes)
@@ -1913,9 +1958,10 @@ class MainWindow(QMainWindow):
         self.btn_smart.setEnabled(False)
         self.btn_smart.setText("Asking AI…")
         self.set_status(f"Asking {preset['label']}… (built-in picks are ticked meanwhile)")
+        self._ai_pending_text = text
         self._ai_worker = AiSelectWorker(self.apps, text, cfg, self)
         _w = self._ai_worker  # identity guard vs stale results
-        self._ai_worker.done.connect(lambda picks, w=_w: self._on_ai_done(picks, text) if self._ai_worker is w else None)
+        self._ai_worker.done.connect(lambda picks, why, w=_w: self._on_ai_done(picks, why) if self._ai_worker is w else None)
         self._ai_worker.failed.connect(lambda msg, w=_w: self._on_ai_failed(msg) if self._ai_worker is w else None)
         self._ai_worker.start()
 
@@ -1928,14 +1974,24 @@ class MainWindow(QMainWindow):
                 and not any(tok and tok in f"{a.package} {a.pretty_label()} {a.reason or ''}".lower()
                             for tok in exclude)]
 
-    def _on_ai_done(self, picks, text):
+    def _on_ai_done(self, picks, why_map):
         from ai_select import PROVIDERS
         preset = PROVIDERS.get(self._ai_cfg.get("provider", "openai"), PROVIDERS["openai"])
+        text = getattr(self, "_ai_pending_text", "")
         picks = self._filter_ai_picks(picks, text)
         self.btn_smart.setEnabled(True)
         self._refresh_smart_button()
-        self._apply_smart_ticks(picks, replace=True)
-        self.set_status(f"AI Smart Select ({preset['label']}): ticked {len(picks)} apps for '{text}'. "
+        if not picks:
+            self.set_status(f"AI ({preset['label']}) found nothing matching '{text}' — built-in picks kept.")
+            return
+        dlg = AiReviewDialog(picks, why_map or {}, preset["label"], text, self)
+        if dlg.exec() != QDialog.Accepted:
+            self.set_status("Kept the built-in Smart Select picks (AI suggestions dismissed).")
+            return
+        chosen_pkgs = dlg.selected_packages()
+        chosen = [a for a in picks if a.package in chosen_pkgs]
+        self._apply_smart_ticks(chosen, replace=True)
+        self.set_status(f"AI ({preset['label']}): ticked {len(chosen)} apps you approved for '{text}'. "
                         "Review the ticks, then press Remove Selected.")
 
     def _on_ai_failed(self, msg):
