@@ -3,7 +3,21 @@
 All notable changes to BloatOff. Versions follow git tags (`vX.Y.Z`);
 the in-app updater compares against these tags.
 
-## v1.2.0 — Unreleased in git history, next release
+## v1.2.2 — 2027-01-02
+
+- AI Smart Select no longer freezes the UI: BYOK requests run on a
+  background thread (deterministic picks tick instantly, AI picks replace
+  them on arrival, validated)
+- Smart Select box relabels to "Ask AI" when AI is enabled; pasting an
+  API key in Settings auto-enables the AI toggle
+
+## v1.2.1 — 2027-01-02
+
+- Fixed frozen UI during phone detection (now a background worker),
+  home-page logo/subtitle overlap (scrollable page), and Settings/History
+  dialogs not opening
+
+## v1.2.0 — 2027-01-02
 
 - **Real app names**: labels parsed from dumpsys where available, derived
   from database reasons, camelCase splitting, and a large override map

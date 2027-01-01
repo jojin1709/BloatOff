@@ -3,7 +3,7 @@
 ; backups and downloaded ADB under %LOCALAPPDATA%\BloatOff.
 
 #define MyAppName "BloatOff"
-#define MyAppVersion "1.2.1"
+#define MyAppVersion "1.2.2"
 #define MyAppPublisher "JOJIN JOHN"
 #define MyAppExeName "BloatOff.exe"
 

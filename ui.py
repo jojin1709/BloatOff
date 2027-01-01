@@ -13,7 +13,7 @@ from PySide6.QtWidgets import (
 from classifier import BloatDB, brand_key_from
 from storage import Store
 
-APP_VERSION = "1.2.1"  # keep in sync with packaging/BloatOff.iss MyAppVersion and git tag
+APP_VERSION = "1.2.2"  # keep in sync with packaging/BloatOff.iss MyAppVersion and git tag
 
 ACCENT = "#f59e0b"
 GREEN = "#38bdf8"  # SAFE tag now sky, not green (user: no green theme)
@@ -543,6 +543,9 @@ class SettingsDialog(QDialog):
         self.ai_key = QLineEdit(win._ai_cfg.get("key", ""))
         self.ai_key.setEchoMode(QLineEdit.Password)
         self.ai_key.setPlaceholderText("Your API key (not needed for local LLM servers)")
+        # Pasting a key clearly means intent to use AI — tick Enable for them.
+        self.ai_key.textChanged.connect(
+            lambda t: self.chk_ai.setChecked(True) if t.strip() else None)
         form.addRow(QLabel("Provider"), self.ai_provider)
         form.addRow(QLabel("Endpoint"), self.ai_base)
         form.addRow(QLabel("Model"), self.ai_model)
@@ -584,6 +587,7 @@ class SettingsDialog(QDialog):
             w.store.set_setting("ai_base", w._ai_cfg["base"])
         except Exception:  # noqa: BLE001
             pass
+        w._refresh_smart_button()
         w.set_status("Settings saved.")
         self.accept()
 
@@ -717,6 +721,28 @@ class DetectWorker(QThread):
                     raise
                 eng.require_device()
             self.done.emit(eng.device_info())
+        except Exception as e:  # noqa: BLE001
+            self.failed.emit(str(e))
+
+
+class AiSelectWorker(QThread):
+    """BYOK AI request on a background thread — the UI never freezes on the network."""
+    done = Signal(object)   # validated pick list
+    failed = Signal(str)
+
+    def __init__(self, apps, text, cfg, parent=None):
+        super().__init__(parent)
+        self.apps = apps
+        self.text = text
+        self.cfg = cfg
+
+    def run(self):
+        from ai_select import AiError, ai_select
+        try:
+            picks, _info = ai_select(self.apps, self.text, self.cfg)
+            self.done.emit(picks)
+        except AiError as e:
+            self.failed.emit(str(e))
         except Exception as e:  # noqa: BLE001
             self.failed.emit(str(e))
 
@@ -1182,6 +1208,7 @@ class MainWindow(QMainWindow):
         self.action_worker = None
         self._build_ui()
         self._connect_model_signals()
+        self._refresh_smart_button()
         if self._opt_updates:
             self._check_for_updates()
 
@@ -1668,7 +1695,7 @@ class MainWindow(QMainWindow):
         """One job at a time: stop any running scan/remove/restore/detect worker and
         disconnect its signals so stale log lines can never mix into a new job."""
         _workers = (getattr(self, "scan_worker", None), getattr(self, "action_worker", None),
-                    getattr(self, "_detect_worker", None))
+                    getattr(self, "_detect_worker", None), getattr(self, "_ai_worker", None))
         for w in _workers:
             if w is not None and w.isRunning():
                 w.requestInterruption()
@@ -1819,44 +1846,53 @@ class MainWindow(QMainWindow):
         tick.triggered.connect(lambda _=False, i=idx: self._on_table_clicked(i))
         menu.exec(self.table.viewport().mapToGlobal(pos))
 
-    def smart_select(self):
-        """Plain-English request -> ticked matches (see intent_select.py).
-        Locked/protected apps are never ticked; the user reviews before removing."""
-        text = self.smart_box.text().strip()
-        if not text:
-            self.set_status("Type what you want removed first — e.g. 'games over 50 MB'.")
-            self.smart_box.setFocus()
-            return
-        from intent_select import parse_intent, select_by_intent
-        matched, summary = select_by_intent(self.apps, text)
-        source_note = "Smart Select"
-        # Optional BYOK tier: if the user enabled an AI provider, let it re-pick
-        # fuzzily — but the exact same safety rules validate its answer.
-        if self._ai_cfg.get("enabled"):
-            ai_note = self._smart_select_ai(text)
-            if ai_note is not None:
-                ai_matched, ai_note_text = ai_note
-                matched = ai_matched
-                source_note = ai_note_text
-        for a in matched:
-            self.model.checked.add(a.package)
-        if matched:
+    def _apply_smart_ticks(self, apps_list, replace=False):
+        """Tick smart-selected apps. replace=True swaps out the previous smart
+        ticks (manual ticks elsewhere stay untouched)."""
+        if replace:
+            self.model.checked -= getattr(self, "_smart_ticked", set())
+        self._smart_ticked = set()
+        for a in apps_list:
+            if not a.locked and a.status == "active":
+                self.model.checked.add(a.package)
+                self._smart_ticked.add(a.package)
+        if apps_list:
             self.model.dataChanged.emit(self.model.index(0, 0),
                                         self.model.index(max(len(self.model.items) - 1, 0), 0))
         self._update_selected_label()
+
+    def smart_select(self):
+        """Plain-English request -> ticked matches (see intent_select.py).
+        Locked/protected apps are never ticked; the user reviews before removing.
+        With BYOK AI on: built-in picks tick instantly, then the AI answer
+        (background thread, UI never freezes) replaces them when it arrives."""
+        text = self.smart_box.text().strip()
+        if not text:
+            kind = "Ask AI" if self._ai_cfg.get("enabled") else "Smart Select"
+            self.set_status(f"Type what you want removed first — e.g. 'games over 50 MB' — then press {kind}.")
+            self.smart_box.setFocus()
+            return
+        from intent_select import select_by_intent
+        matched, summary = select_by_intent(self.apps, text)
+        self._apply_smart_ticks(matched, replace=True)
         skipped = summary["skipped_protected"]
         extra = f" ({skipped} matching apps skipped — protected/locked)" if skipped else ""
-        self.set_status(f"{source_note}: ticked {len(matched)} apps matching '{text}'{extra}. "
-                        "Review the ticks, then press Remove Selected.")
+        if self._ai_cfg.get("enabled"):
+            self.set_status(f"Smart Select: ticked {len(matched)} apps matching '{text}'{extra}. "
+                            "Asking your AI provider too — its picks will replace these when it answers…")
+            self._smart_select_ai_async(text)
+        else:
+            self.set_status(f"Smart Select: ticked {len(matched)} apps matching '{text}'{extra}. "
+                            "Review the ticks, then press Remove Selected.")
 
-    def _smart_select_ai(self, text):
-        """Returns (picks, note) or None to keep deterministic results."""
-        from ai_select import PROVIDERS, AiError, ai_select, build_candidates
+    def _smart_select_ai_async(self, text):
+        """Consent prompt, then fire the BYOK request on AiSelectWorker."""
+        from ai_select import PROVIDERS, build_candidates
         cfg = self._ai_cfg
         preset = PROVIDERS.get(cfg.get("provider", "openai"), PROVIDERS["openai"])
         candidates = build_candidates(self.apps)
         if not candidates:
-            return None
+            return
         endpoint = cfg.get("base") or preset["base"] or "(not set)"
         if not self._ai_consent:
             answer = QMessageBox.question(
@@ -1869,24 +1905,58 @@ class MainWindow(QMainWindow):
                 f"Continue?",
                 QMessageBox.Yes | QMessageBox.No, QMessageBox.Yes)
             if answer != QMessageBox.Yes:
-                return None
+                self.set_status("AI skipped (you said No) — built-in Smart Select picks are ticked.")
+                return
             self._ai_consent = True
-        try:
-            picks, _info = ai_select(self.apps, text, cfg)
-        except AiError as e:
-            self.set_status(f"AI Smart Select failed ({e}). Used built-in matching instead.")
-            return None
-        except Exception as e:  # noqa: BLE001
-            self.set_status(f"AI Smart Select failed ({e}). Used built-in matching instead.")
-            return None
-        # Re-apply the user's own exclusions + safety rules to the AI answer.
+        if getattr(self, "_ai_worker", None) is not None and self._ai_worker.isRunning():
+            return
+        self.btn_smart.setEnabled(False)
+        self.btn_smart.setText("Asking AI…")
+        self.set_status(f"Asking {preset['label']}… (built-in picks are ticked meanwhile)")
+        self._ai_worker = AiSelectWorker(self.apps, text, cfg, self)
+        _w = self._ai_worker  # identity guard vs stale results
+        self._ai_worker.done.connect(lambda picks, w=_w: self._on_ai_done(picks, text) if self._ai_worker is w else None)
+        self._ai_worker.failed.connect(lambda msg, w=_w: self._on_ai_failed(msg) if self._ai_worker is w else None)
+        self._ai_worker.start()
+
+    def _filter_ai_picks(self, picks, text):
+        """Re-apply exclusions + safety rules to the AI answer (never trust it raw)."""
         from intent_select import parse_intent
         exclude = parse_intent(text)["exclude"]
-        picks = [a for a in picks
-                 if a.status == "active" and not a.locked and a.category in ("safe", "careful")
-                 and not any(tok and tok in f"{a.package} {a.pretty_label()} {a.reason or ''}".lower()
-                             for tok in exclude)]
-        return picks, f"AI Smart Select ({preset['label']})"
+        return [a for a in picks
+                if a.status == "active" and not a.locked and a.category in ("safe", "careful")
+                and not any(tok and tok in f"{a.package} {a.pretty_label()} {a.reason or ''}".lower()
+                            for tok in exclude)]
+
+    def _on_ai_done(self, picks, text):
+        from ai_select import PROVIDERS
+        preset = PROVIDERS.get(self._ai_cfg.get("provider", "openai"), PROVIDERS["openai"])
+        picks = self._filter_ai_picks(picks, text)
+        self.btn_smart.setEnabled(True)
+        self._refresh_smart_button()
+        self._apply_smart_ticks(picks, replace=True)
+        self.set_status(f"AI Smart Select ({preset['label']}): ticked {len(picks)} apps for '{text}'. "
+                        "Review the ticks, then press Remove Selected.")
+
+    def _on_ai_failed(self, msg):
+        self.btn_smart.setEnabled(True)
+        self._refresh_smart_button()
+        self.set_status(f"AI Smart Select failed ({msg}). Built-in picks are still ticked — review, then Remove Selected.")
+
+    def _refresh_smart_button(self):
+        """Relabel the talk box when AI is on so it's obvious where to 'chat'."""
+        if self._ai_cfg.get("enabled"):
+            from ai_select import PROVIDERS
+            preset = PROVIDERS.get(self._ai_cfg.get("provider", "openai"), PROVIDERS["openai"])
+            self.btn_smart.setText("Ask AI")
+            self.smart_box.setPlaceholderText(
+                f"Ask AI ({preset['label']}): describe what to remove — e.g. 'games I never use, except puzzle'…")
+            self.smart_box.setToolTip("Type a request in plain English and press Ask AI. "
+                                       "Only tickable apps are sent to your provider; protected apps stay locked.")
+        else:
+            self.btn_smart.setText("Smart Select")
+            self.smart_box.setPlaceholderText(
+                'Describe what to remove — e.g. "games over 50 MB", "all safe bloat"')
 
     def export_results(self):
         if not self.apps:

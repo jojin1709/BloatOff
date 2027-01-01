@@ -89,7 +89,7 @@ def parse_picks(text, valid_packages):
     return found
 
 
-def _default_post_json(url, headers, payload, timeout=30):
+def _default_post_json(url, headers, payload, timeout=20):
     data = json.dumps(payload).encode("utf-8")
     req = urllib.request.Request(url, data=data, headers=headers, method="POST")
     with urllib.request.urlopen(req, timeout=timeout) as resp:
