@@ -158,9 +158,14 @@ On **guest, campus, or company Wi-Fi with AP isolation/client isolation enabled*
 
 Not yet — releases are Windows-only (the installer is Inno Setup). The Python code is portable in principle and ADB works the same on macOS/Linux, but nothing is packaged or tested there. See the roadmap note in the FAQ on the website.
 
-### What is Smart Select / the optional AI mode?
+### What is Smart Select / the optional AI mode? (two separate tiers)
 
-Smart Select ticks apps matching a plain-English request ("games over 50 MB", "Samsung ads junk except clock"). The built-in engine is deterministic and offline. Optionally, you can enable **BYOK AI Smart Select** in Settings with your own OpenAI/Anthropic/OpenRouter/custom-endpoint key — or a local LLM (Ollama/LM Studio/llama.cpp with your own GGUF model) — in the *same* installer, no second download. It's off by default: when enabled, only tickable apps (never protected ones) plus your request text go to the provider you chose, after a consent prompt shows exactly that. See [PRIVACY.md](PRIVACY.md).
+Smart Select ticks apps matching a plain-English request ("games over 50 MB", "Samsung ads junk except clock"). It has **two clearly separated tiers**:
+
+- **Tier 1 — Built-in deterministic selection (default):** runs entirely on your PC, offline, no key, no network. Parses your request (categories, brands, sizes, exclusions) and ticks matches instantly. Nothing ever leaves your PC in this tier.
+- **Tier 2 — Optional AI fallback (BYOK, off by default):** only if you enable it in Settings, Smart Select can also ask a provider *you* configure — your own OpenAI/Anthropic/OpenRouter/custom-endpoint key, or a local LLM (Ollama/LM Studio/llama.cpp with your own GGUF model) in the *same* installer, no second download. A consent prompt first shows exactly what would be sent (your request + tickable apps only — never protected apps), and the AI's answer opens in a review dialog explaining each pick before anything is ticked. Local-LLM presets send nothing off your network; cloud presets send to your chosen provider under its policy.
+
+See [PRIVACY.md](PRIVACY.md) for the full tier-by-tier data-flow breakdown.
 
 ## Building from source
 
