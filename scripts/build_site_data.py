@@ -79,7 +79,8 @@ def main():
     data_dir = os.path.join(ROOT, "docs", "data")
     os.makedirs(data_dir, exist_ok=True)
     with open(os.path.join(data_dir, "packages.json"), "w", encoding="utf-8") as fh:
-        json.dump({"total": len(out), "packages": out}, fh, ensure_ascii=False, separators=(",", ":"))
+        # indent=1: readable when opened directly in a browser, still compact
+        json.dump({"total": len(out), "packages": out}, fh, ensure_ascii=False, indent=1)
 
     lines = []
     current = None
