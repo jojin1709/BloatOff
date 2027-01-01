@@ -17,7 +17,9 @@
     --radius:14px;
   }
   *{box-sizing:border-box}
-  html{scroll-behavior:smooth}
+  html{scroll-behavior:smooth; overflow-x:hidden}
+  body{overflow-x:hidden}
+  img{max-width:100%}
   body{
     margin:0; background:var(--void); color:var(--text);
     font-family:"Segoe UI", system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif;
@@ -58,6 +60,7 @@
   /* ---------- hero ---------- */
   .hero{padding:72px 0 30px}
   .hero-grid{display:grid; grid-template-columns:minmax(0,1.05fr) minmax(0,1fr); gap:48px; align-items:center}
+  .hero-grid>*{min-width:0}
   .hero .logo-big{width:150px; height:150px; border-radius:22px; margin-bottom:26px}
   h1{font-size:clamp(38px,5.2vw,58px); line-height:1.08; letter-spacing:-.03em; font-weight:800; margin:0 0 18px}
   h1 .amber{color:var(--amber)}
@@ -79,7 +82,8 @@
   .mock-head .dots i:first-child{background:var(--amber)}
   .mock-title{font-size:13px; color:var(--muted); font-weight:600}
   .mock-freed{margin-left:auto; color:var(--amber-bright); font-size:13px; font-weight:700}
-  .mock table{width:100%; border-collapse:collapse; font-size:14px}
+  .mock table{width:100%; border-collapse:collapse; font-size:14px; table-layout:fixed}
+  .mock .pkg{overflow:hidden; text-overflow:ellipsis; white-space:nowrap}
   .mock th{
     text-align:left; color:var(--muted); font-size:12px; font-weight:700;
     padding:10px 12px; border-bottom:1px solid var(--line); background:#0d0d0d;
@@ -158,6 +162,48 @@
   .dl-side li{margin-bottom:8px}
   .dl-note{color:var(--muted); font-size:14px; margin-top:16px}
 
+  /* package list */
+  .pkg-controls{display:flex; flex-wrap:wrap; gap:10px; align-items:center; margin-bottom:14px}
+  .chip{
+    background:var(--panel2); color:var(--muted); border:1px solid #333; border-radius:999px;
+    padding:7px 15px; font-size:13.5px; font-weight:600; cursor:pointer; font-family:inherit;
+  }
+  .chip:hover{color:var(--text); border-color:#555}
+  .chip.on{background:var(--amber); border-color:var(--amber); color:#1c1917}
+  .chip .cnt{opacity:.65; font-weight:700}
+  .pkg-search{
+    background:var(--panel); border:1px solid #333; border-radius:10px; color:var(--text);
+    padding:11px 16px; font-size:15px; font-family:inherit; min-width:230px; flex:1; max-width:340px;
+  }
+  .pkg-search:focus{border-color:var(--amber); outline:none}
+  .pkg-select{
+    background:var(--panel); border:1px solid #333; border-radius:10px; color:var(--text);
+    padding:11px 14px; font-size:15px; font-family:inherit; cursor:pointer;
+  }
+  .pkg-countline{color:var(--muted); font-size:14px; margin:0 0 12px}
+  .pkg-countline b{color:var(--amber-bright)}
+  .pkg-wrap{
+    background:var(--panel); border:1px solid var(--line); border-radius:var(--radius);
+    max-height:540px; overflow:auto;
+  }
+  .pkg-wrap table{width:100%; border-collapse:collapse; font-size:14px; table-layout:fixed}
+  .pkg-wrap th{
+    position:sticky; top:0; z-index:1; background:#0d0d0d; text-align:left; color:var(--muted);
+    font-size:12px; font-weight:700; padding:11px 14px; border-bottom:1px solid var(--line);
+  }
+  .pkg-wrap td{padding:8px 14px; border-bottom:1px solid #1a1a1a; vertical-align:middle}
+  .pkg-wrap tr:last-child td{border-bottom:none}
+  .pkg-wrap .pname{font-family:Consolas,"Cascadia Mono",monospace; font-size:13px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap}
+  .pkg-wrap .preason{color:var(--muted); font-size:13px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap}
+  .pkg-wrap .pbrand{color:var(--muted); font-size:13px; white-space:nowrap}
+  .copy-btn{
+    background:transparent; color:var(--amber-bright); border:1px solid #3a3a3a; border-radius:7px;
+    padding:5px 12px; font-size:12.5px; font-weight:700; cursor:pointer; font-family:inherit; white-space:nowrap;
+  }
+  .copy-btn:hover{border-color:var(--amber)}
+  .pkg-actions{display:flex; gap:12px; flex-wrap:wrap; margin-top:16px; align-items:center}
+  .pkg-actions .status{color:var(--amber-bright); font-size:14px; font-weight:600}
+
   /* faq */
   details{background:var(--panel); border:1px solid var(--line); border-radius:12px; margin-bottom:12px}
   details[open]{border-color:#3a3a3a}
@@ -201,6 +247,7 @@
     <nav>
       <a class="hide-m" href="#how">How it works</a>
       <a class="hide-m" href="#safety">Safety tags</a>
+      <a class="hide-m" href="#bloatware-list">Package list</a>
       <a class="hide-m" href="#faq">FAQ</a>
       <a class="btn small" href="https://github.com/jojin1709/BloatOff/releases/latest">Download</a>
     </nav>
@@ -229,7 +276,8 @@
             <span class="mock-freed" id="freedLabel">123 waste apps</span>
           </div>
           <table>
-            <thead><tr><th style="width:38px"></th><th>App</th><th>Package</th><th style="text-align:right">Size</th><th>Tag</th></tr></thead>
+            <colgroup><col style="width:38px"><col style="width:27%"><col><col style="width:86px"><col style="width:94px"></colgroup>
+            <thead><tr><th></th><th>App</th><th>Package</th><th style="text-align:right">Size</th><th>Tag</th></tr></thead>
             <tbody id="mockBody">
               <tr data-mb="120.2" data-tag="myapp"><td><input type="checkbox" disabled aria-label="Chrome is protected as MY APP"></td><td>Chrome</td><td class="pkg">com.android.chrome</td><td class="size">120.2 MB</td><td><span class="tag myapp">MY APP</span></td></tr>
               <tr data-mb="180.4" data-tag="safe"><td><input type="checkbox" class="tick" aria-label="Tick Galaxy Store for removal"></td><td>Galaxy Store</td><td class="pkg">com.samsung.android.app.samsungapps</td><td class="size">180.4 MB</td><td><span class="tag safe">SAFE</span></td></tr>
@@ -338,6 +386,39 @@
 
   <div class="wrap"><div class="rule"></div></div>
 
+  <section id="bloatware-list">
+    <div class="wrap">
+      <h2>Every bloatware package BloatOff knows</h2>
+      <p class="section-lede">The exact list the app uses — <b id="pkgTotal">5,532</b> packages across all brands, tagged with the same classifier that runs on your PC. Filter by device brand or tag, search a package name, then copy one package, copy the whole filtered list, or download it as a text file. Tools and AIs can also fetch <a href="data/packages.json">packages.json</a> or <a href="data/packages.txt">packages.txt</a> directly.</p>
+      <div class="pkg-controls">
+        <input class="pkg-search" id="pkgSearch" type="search" placeholder="Search package name or reason…" aria-label="Search packages">
+        <select class="pkg-select" id="pkgTag" aria-label="Filter by tag">
+          <option value="all">All tags</option>
+          <option value="safe">SAFE only</option>
+          <option value="careful">CAREFUL only</option>
+          <option value="keep">KEEP only</option>
+        </select>
+      </div>
+      <div class="pkg-controls" id="brandChips" role="group" aria-label="Filter by brand"></div>
+      <p class="pkg-countline" id="pkgCount">Loading package list…</p>
+      <div class="pkg-wrap">
+        <table>
+          <colgroup><col style="width:34%"><col style="width:11%"><col style="width:16%"><col><col style="width:92px"></colgroup>
+          <thead><tr><th>Package</th><th>Tag</th><th>Brand</th><th>Why it's tagged</th><th></th></tr></thead>
+          <tbody id="pkgBody"></tbody>
+        </table>
+      </div>
+      <div class="pkg-actions">
+        <button class="mini-btn primary" id="btnCopyList" type="button">Copy filtered list</button>
+        <button class="mini-btn" id="btnDownloadList" type="button">Download .txt</button>
+        <button class="mini-btn" id="btnShowMore" type="button">Show more</button>
+        <span class="status" id="pkgStatus" role="status"></span>
+      </div>
+    </div>
+  </section>
+
+  <div class="wrap"><div class="rule"></div></div>
+
   <section id="faq">
     <div class="wrap">
       <h2>Questions, answered straight</h2>
@@ -437,6 +518,132 @@
     if (n) selInfo.innerHTML = '<b>Removed ' + n + ' (' + fmtMB(total) + ')</b> · restore anytime in the real app';
   });
   refresh();
+})();
+
+/* ---------- package list (real data from data/packages.json) ---------- */
+(function () {
+  var PAGE = 250;
+  var DATA = [], filtered = [], shown = 0;
+  var brand = 'all', tag = 'all', query = '';
+  var chipsEl = document.getElementById('brandChips');
+  var bodyEl = document.getElementById('pkgBody');
+  var countEl = document.getElementById('pkgCount');
+  var statusEl = document.getElementById('pkgStatus');
+  var moreBtn = document.getElementById('btnShowMore');
+
+  function setStatus(msg) { statusEl.textContent = msg; }
+
+  function copyText(text, btn) {
+    function done() {
+      setStatus('Copied ' + (text.indexOf('\n') >= 0 ? text.split('\n').length + ' lines' : text) + ' to clipboard.');
+      if (btn) { var old = btn.textContent; btn.textContent = 'Copied ✓'; setTimeout(function () { btn.textContent = old; }, 1400); }
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(done, function () { setStatus('Copy failed — select the text manually.'); });
+    } else {
+      var ta = document.createElement('textarea');
+      ta.value = text; document.body.appendChild(ta); ta.select();
+      try { document.execCommand('copy'); done(); } catch (e) { setStatus('Copy failed — select the text manually.'); }
+      ta.remove();
+    }
+  }
+
+  function applyFilters() {
+    var q = query.trim().toLowerCase();
+    filtered = DATA.filter(function (e) {
+      if (brand !== 'all' && e.brand !== brand) return false;
+      if (tag !== 'all' && e.category !== tag) return false;
+      if (q && e.package.toLowerCase().indexOf(q) < 0 && (e.reason || '').toLowerCase().indexOf(q) < 0) return false;
+      return true;
+    });
+    shown = 0;
+    bodyEl.innerHTML = '';
+    renderMore(true);
+  }
+
+  function renderMore(reset) {
+    var slice = filtered.slice(shown, shown + PAGE);
+    var html = '';
+    slice.forEach(function (e) {
+      var tagCls = e.category === 'safe' ? 'safe' : (e.category === 'careful' ? 'careful' : (e.category === 'keep' ? 'keep' : 'myapp'));
+      html += '<tr>' +
+        '<td class="pname" title="' + e.package + '">' + e.package + '</td>' +
+        '<td><span class="tag ' + tagCls + '">' + e.category.toUpperCase() + '</span></td>' +
+        '<td class="pbrand">' + e.brand + '</td>' +
+        '<td class="preason" title="' + (e.reason || '').replace(/"/g, '&quot;') + '">' + (e.reason || '') + '</td>' +
+        '<td><button class="copy-btn" type="button" data-copy="' + e.package + '">Copy</button></td>' +
+        '</tr>';
+    });
+    bodyEl.insertAdjacentHTML('beforeend', html);
+    shown += slice.length;
+    countEl.innerHTML = 'Showing <b>' + shown.toLocaleString() + '</b> of <b>' + filtered.length.toLocaleString() + '</b> packages' +
+      (filtered.length > shown ? ' — Copy / Download grabs all ' + filtered.length.toLocaleString() : '');
+    moreBtn.style.display = filtered.length > shown ? '' : 'none';
+    if (!filtered.length) {
+      bodyEl.innerHTML = '<tr><td colspan="5" style="color:var(--muted); padding:22px 14px">No packages match — clear the search or pick another brand.</td></tr>';
+      countEl.textContent = '0 packages match your filters.';
+      moreBtn.style.display = 'none';
+    }
+  }
+
+  function buildChips() {
+    var counts = {};
+    DATA.forEach(function (e) { counts[e.brand] = (counts[e.brand] || 0) + 1; });
+    var brands = Object.keys(counts).sort(function (a, b) { return counts[b] - counts[a]; });
+    var html = '<button type="button" class="chip on" data-brand="all">All brands <span class="cnt">' + DATA.length.toLocaleString() + '</span></button>';
+    brands.forEach(function (b) {
+      html += '<button type="button" class="chip" data-brand="' + b + '">' + b + ' <span class="cnt">' + counts[b].toLocaleString() + '</span></button>';
+    });
+    chipsEl.innerHTML = html;
+    chipsEl.querySelectorAll('.chip').forEach(function (c) {
+      c.addEventListener('click', function () {
+        chipsEl.querySelectorAll('.chip').forEach(function (x) { x.classList.remove('on'); });
+        c.classList.add('on');
+        brand = c.getAttribute('data-brand');
+        setStatus('');
+        applyFilters();
+      });
+    });
+  }
+
+  document.getElementById('pkgSearch').addEventListener('input', function (ev) {
+    query = ev.target.value; setStatus(''); applyFilters();
+  });
+  document.getElementById('pkgTag').addEventListener('change', function (ev) {
+    tag = ev.target.value; setStatus(''); applyFilters();
+  });
+  moreBtn.addEventListener('click', function () { renderMore(false); });
+  bodyEl.addEventListener('click', function (ev) {
+    var btn = ev.target.closest ? ev.target.closest('[data-copy]') : null;
+    if (btn) copyText(btn.getAttribute('data-copy'), btn);
+  });
+  document.getElementById('btnCopyList').addEventListener('click', function () {
+    if (!filtered.length) { setStatus('Nothing to copy — no packages match.'); return; }
+    copyText(filtered.map(function (e) { return e.package + ' [' + e.category.toUpperCase() + ']'; }).join('\n'), null);
+  });
+  document.getElementById('btnDownloadList').addEventListener('click', function () {
+    if (!filtered.length) { setStatus('Nothing to download — no packages match.'); return; }
+    var text = filtered.map(function (e) { return e.package + ' [' + e.category.toUpperCase() + ']'; }).join('\n') + '\n';
+    var blob = new Blob([text], { type: 'text/plain' });
+    var a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = 'bloatware-packages.txt';
+    a.click();
+    URL.revokeObjectURL(a.href);
+    setStatus('Downloaded ' + filtered.length.toLocaleString() + ' packages as bloatware-packages.txt.');
+  });
+
+  fetch('data/packages.json')
+    .then(function (r) { if (!r.ok) throw new Error('http ' + r.status); return r.json(); })
+    .then(function (data) {
+      DATA = data.packages || [];
+      document.getElementById('pkgTotal').textContent = DATA.length.toLocaleString();
+      buildChips();
+      applyFilters();
+    })
+    .catch(function () {
+      countEl.textContent = 'Could not load the package list — open data/packages.json directly, or download packages.txt.';
+    });
 })();
 </script>
 </body>
