@@ -13,7 +13,7 @@ from PySide6.QtWidgets import (
 from classifier import BloatDB, brand_key_from
 from storage import Store
 
-APP_VERSION = "1.2.0"  # keep in sync with packaging/BloatOff.iss MyAppVersion and git tag
+APP_VERSION = "1.2.1"  # keep in sync with packaging/BloatOff.iss MyAppVersion and git tag
 
 ACCENT = "#f59e0b"
 GREEN = "#38bdf8"  # SAFE tag now sky, not green (user: no green theme)
@@ -558,7 +558,7 @@ class SettingsDialog(QDialog):
         btns = QDialogButtonBox(QDialogButtonBox.Save | QDialogButtonBox.Cancel)
         btns.accepted.connect(self._save)
         btns.rejected.connect(self.reject)
-        lay.addLayout(btns)
+        lay.addWidget(btns)
 
     def _save(self):
         w = self.win
@@ -618,7 +618,7 @@ class HistoryDialog(QDialog):
         btns = QDialogButtonBox(QDialogButtonBox.Close)
         btns.rejected.connect(self.reject)
         btns.accepted.connect(self.accept)
-        lay.addLayout(btns)
+        lay.addWidget(btns)
 
 
 class ProtectedDialog(QDialog):
@@ -688,6 +688,37 @@ class ProtectedDialog(QDialog):
     def protected_packages(self):
         return {self.list.item(i).data(Qt.UserRole) for i in range(self.list.count())
                 if self.list.item(i).checkState() == Qt.Checked}
+
+
+class DetectWorker(QThread):
+    """Phone detection on a background thread — the UI must never freeze
+    (Wi-Fi discovery / port scans can take tens of seconds)."""
+    log = Signal(str)
+    done = Signal(object)
+    failed = Signal(str)
+
+    def __init__(self, engine, picked_serial=None, parent=None):
+        super().__init__(parent)
+        self.engine = engine
+        self.picked_serial = picked_serial
+
+    def run(self):
+        eng = self.engine
+        try:
+            if self.picked_serial:
+                eng.serial = self.picked_serial
+            try:
+                eng.require_device()
+            except Exception:
+                self.log.emit("No USB phone — searching Wi-Fi for your paired phone…")
+                ok, _addr = eng.discover_and_connect(
+                    on_log=lambda m: self.log.emit(str(m)))
+                if not ok:
+                    raise
+                eng.require_device()
+            self.done.emit(eng.device_info())
+        except Exception as e:  # noqa: BLE001
+            self.failed.emit(str(e))
 
 
 class _QrWorker(QThread):
@@ -1189,21 +1220,26 @@ class MainWindow(QMainWindow):
         header.setSpacing(20)
         left = QVBoxLayout()
         left.setSpacing(8)
-        # Logo (contains the BloatOff wordmark itself) — no separate text title,
-        # which used to overlap the artwork.
+        # Logo (contains the BloatOff wordmark itself) — no separate text title.
+        # Scaled-contents + preferred policy: the image always fits its allocated
+        # rect, so it can never paint over the subtitle below it.
         logo = QLabel()
         logo.setAccessibleName("BloatOff")
         logo.setObjectName("title")
         _pix = QPixmap(_asset_path("bloat-off-logo.png"))
         if not _pix.isNull():
-            logo.setPixmap(_pix.scaled(170, 170, Qt.KeepAspectRatio, Qt.SmoothTransformation))
-            logo.setFixedSize(170, 170)
+            logo.setPixmap(_pix.scaled(120, 120, Qt.KeepAspectRatio, Qt.SmoothTransformation))
+            logo.setScaledContents(True)
+            logo.setMaximumSize(120, 120)
+            logo.setMinimumSize(0, 0)
+            logo.setSizePolicy(QSizePolicy.Preferred, QSizePolicy.Preferred)
             logo.setAlignment(Qt.AlignLeft | Qt.AlignTop)
             left.addWidget(logo)
-            left.addSpacing(6)
+            left.addSpacing(10)
         sub = QLabel("Your new phone came full of waste apps. Connect it here, "
                      "see every bloat app, remove them in minutes — safely, with restore.")
         sub.setWordWrap(True)
+        sub.setMaximumWidth(460)
         sub.setStyleSheet("color:#a3a3a3; font-size:15px;")
         left.addWidget(sub)
         left.addStretch(1)
@@ -1293,7 +1329,15 @@ class MainWindow(QMainWindow):
         lay.addLayout(row2)
         lay.insertStretch(0, 1)
         lay.addStretch(1)
-        return w
+        # Scrollable page: on short windows the content scrolls instead of
+        # being squeezed (which caused the logo/subtitle overlap).
+        scroll = QScrollArea()
+        scroll.setObjectName("page")
+        scroll.setWidgetResizable(True)
+        scroll.setFrameShape(QFrame.NoFrame)
+        scroll.setHorizontalScrollBarPolicy(Qt.ScrollBarAlwaysOff)
+        scroll.setWidget(w)
+        return scroll
 
     def _scan_page(self):
         w = QWidget()
@@ -1535,48 +1579,42 @@ class MainWindow(QMainWindow):
 
     def _detect_and_scan(self):
         """Auto-flow after Wi-Fi connect: detect phone, then go straight to scanning."""
+        self._auto_scan_after_detect = True
         self.detect_phone()
-        if not self._opt_autoscan:
-            if self.btn_scan.isEnabled():
-                self.set_status("Connected — press Scan My Phone when you're ready.")
-            return
-        if self.btn_scan.isEnabled():
-            # Brief pause so the connected animation + device details are visible, then auto-scan.
-            self.set_status("Connected! Starting scan…")
-            QTimer.singleShot(900, self.start_scan)
 
     def detect_phone(self):
+        """Start background detection (UI stays responsive the whole time)."""
+        if getattr(self, "_detect_worker", None) is not None and self._detect_worker.isRunning():
+            return
         self.btn_detect.setText("Detecting your phone…")
         self.btn_detect.setEnabled(False)
-        QApplication.processEvents()
-        try:
-            if self.engine is None:
-                self.engine = self.real_engine()
-                self._populate_device_combo()
-                try:
-                    self.engine.require_device()
-                except Exception:
-                    # No USB device: auto-find the paired phone on Wi-Fi via mDNS and connect it.
-                    self.lbl_warn.setText("No USB phone — searching Wi-Fi for your paired phone…")
-                    QApplication.processEvents()
-                    ok, _addr = self.engine.discover_and_connect(
-                        on_log=lambda m: self.lbl_warn.setText(str(m)))
-                    if not ok:
-                        raise
-                    self._populate_device_combo()
-                    self.engine.require_device()
-            info = self.engine.device_info()
-        except Exception as e:  # noqa: BLE001
-            self.device = None
-            self.lbl_warn.setText(str(e))
-            self.lbl_device.setText("No phone detected.")
-            self.lbl_device.setStyleSheet("color:#f87171; font-weight:700;")
-            self.btn_scan.setEnabled(False)
-            self.btn_detect.setText("1 · Detect My Phone")
-            self.btn_detect.setEnabled(True)
-            if hasattr(self, "phone_hero"):
-                self.phone_hero.set_connected(False)
-            return
+        if self.engine is None:
+            self.engine = self.real_engine()
+        self._populate_device_combo()
+        picked = self.device_combo.currentData() or None
+        self._detect_worker = DetectWorker(self.engine, picked, self)
+        _w = self._detect_worker  # identity guard vs stale workers
+        self._detect_worker.log.connect(
+            lambda m, w=_w: self.lbl_warn.setText(str(m)) if self._detect_worker is w else None)
+        self._detect_worker.done.connect(
+            lambda info, w=_w: self._on_detect_done(info) if self._detect_worker is w else None)
+        self._detect_worker.failed.connect(
+            lambda msg, w=_w: self._on_detect_failed(msg) if self._detect_worker is w else None)
+        self._detect_worker.start()
+
+    def _on_detect_failed(self, msg):
+        self.device = None
+        self.lbl_warn.setText(str(msg))
+        self.lbl_device.setText("No phone detected.")
+        self.lbl_device.setStyleSheet("color:#f87171; font-weight:700;")
+        self.btn_scan.setEnabled(False)
+        self.btn_detect.setText("1 · Detect My Phone")
+        self.btn_detect.setEnabled(True)
+        if hasattr(self, "phone_hero"):
+            self.phone_hero.set_connected(False)
+
+    def _on_detect_done(self, info):
+        self._populate_device_combo()
         self.device = info
         self.lbl_warn.setText("")
         brand_raw = (info.get("brand", "") or "").strip()
@@ -1612,18 +1650,29 @@ class MainWindow(QMainWindow):
             self.set_status(f"Phone detected. Using the {brand_disp} bloat list ({_brand_n} brand packages + UAD base) — ready to scan.")
         else:
             self.set_status(f"Phone detected. Using the generic + UAD bloat list — ready to scan.")
+        if getattr(self, "_auto_scan_after_detect", False):
+            self._auto_scan_after_detect = False
+            if self._opt_autoscan:
+                # Brief pause so the connected animation + device details are visible, then auto-scan.
+                self.set_status("Connected! Starting scan…")
+                QTimer.singleShot(900, self.start_scan)
+            else:
+                self.set_status("Connected — press Scan My Phone when you're ready.")
 
     def _any_worker_running(self):
         return any(w is not None and w.isRunning()
-                   for w in (getattr(self, "scan_worker", None), getattr(self, "action_worker", None)))
+                   for w in (getattr(self, "scan_worker", None), getattr(self, "action_worker", None),
+                             getattr(self, "_detect_worker", None)))
 
     def _cancel_and_wait_workers(self):
-        """One job at a time: stop any running scan/remove/restore worker and
+        """One job at a time: stop any running scan/remove/restore/detect worker and
         disconnect its signals so stale log lines can never mix into a new job."""
-        for w in (getattr(self, "scan_worker", None), getattr(self, "action_worker", None)):
+        _workers = (getattr(self, "scan_worker", None), getattr(self, "action_worker", None),
+                    getattr(self, "_detect_worker", None))
+        for w in _workers:
             if w is not None and w.isRunning():
                 w.requestInterruption()
-        for w in (getattr(self, "scan_worker", None), getattr(self, "action_worker", None)):
+        for w in _workers:
             if w is not None and w.isRunning():
                 w.wait(1500)
             if w is not None:
