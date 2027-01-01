@@ -1,0 +1,22 @@
+[
+ {
+  "package": "com.huawei.android.themecenter",
+  "category": "safe",
+  "reason": "User-listed Huawei/Honor bloat package. Check before removing if unsure."
+ },
+ {
+  "package": "com.hihonor.browser",
+  "category": "safe",
+  "reason": "User-listed Huawei/Honor bloat package. Check before removing if unsure."
+ },
+ {
+  "package": "com.hihonor.gamecenter",
+  "category": "safe",
+  "reason": "User-listed Huawei/Honor bloat package. Check before removing if unsure."
+ },
+ {
+  "package": "com.hihonor.wallet",
+  "category": "safe",
+  "reason": "User-listed Huawei/Honor bloat package. Check before removing if unsure."
+ }
+]

@@ -1,0 +1,32 @@
+[
+ {
+  "package": "com.asus.appmarket",
+  "category": "safe",
+  "reason": "User-listed ASUS bloat package. Check before removing if unsure."
+ },
+ {
+  "package": "com.asus.browser",
+  "category": "safe",
+  "reason": "User-listed ASUS bloat package. Check before removing if unsure."
+ },
+ {
+  "package": "com.asus.music",
+  "category": "safe",
+  "reason": "User-listed ASUS bloat package. Check before removing if unsure."
+ },
+ {
+  "package": "com.asus.weather",
+  "category": "safe",
+  "reason": "User-listed ASUS bloat package. Check before removing if unsure."
+ },
+ {
+  "package": "com.asus.gamecenter",
+  "category": "safe",
+  "reason": "User-listed ASUS bloat package. Check before removing if unsure."
+ },
+ {
+  "package": "com.asus.zenui",
+  "category": "safe",
+  "reason": "User-listed ASUS bloat package. Check before removing if unsure."
+ }
+]

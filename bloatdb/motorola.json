@@ -1,0 +1,12 @@
+[
+ {
+  "package": "com.motorola.ccc",
+  "category": "safe",
+  "reason": "User-listed Motorola/Lenovo bloat package. Check before removing if unsure."
+ },
+ {
+  "package": "com.lenovo.anyshare.gps",
+  "category": "safe",
+  "reason": "User-listed Motorola/Lenovo bloat package. Check before removing if unsure."
+ }
+]

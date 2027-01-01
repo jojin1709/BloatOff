@@ -1,0 +1,27 @@
+[
+ {
+  "package": "com.sonyericsson.video",
+  "category": "safe",
+  "reason": "User-listed Sony bloat package. Check before removing if unsure."
+ },
+ {
+  "package": "com.sonymobile.premiumview",
+  "category": "safe",
+  "reason": "User-listed Sony bloat package. Check before removing if unsure."
+ },
+ {
+  "package": "com.sonymobile.moviecreator",
+  "category": "safe",
+  "reason": "User-listed Sony bloat package. Check before removing if unsure."
+ },
+ {
+  "package": "com.sonymobile.recommendations",
+  "category": "safe",
+  "reason": "User-listed Sony bloat package. Check before removing if unsure."
+ },
+ {
+  "package": "com.sonymobile.usage",
+  "category": "safe",
+  "reason": "User-listed Sony bloat package. Check before removing if unsure."
+ }
+]

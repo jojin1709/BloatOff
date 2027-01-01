@@ -153,6 +153,12 @@ BRAND_FILES = {
     "samsung": "samsung.json",
     "vivo": "vivo.json", "iqoo": "vivo.json", "bbk": "vivo.json",
     "oppo": "oppo.json", "oneplus": "oppo.json", "realme": "oppo.json",
+    "motorola": "motorola.json", "lenovo": "motorola.json",
+    "huawei": "huawei.json", "honor": "huawei.json",
+    "asus": "asus.json",
+    "sony": "sony.json",
+    "tcl": "tcl.json", "zte": "tcl.json", "nubia": "tcl.json",
+    "amazon": "amazon.json",
     "infinix": "generic.json", "tecno": "generic.json",
 }
 

@@ -332,6 +332,22 @@ class ProtectionTests(unittest.TestCase):
             self.assertEqual(app.category, "keep", pkg)
             self.assertTrue(app.locked, pkg)
 
+    def test_brand_autodetect_keys(self):
+        # Auto-detection: device brand/model text -> its package-list file.
+        self.assertEqual(BloatDB.brand_key("samsung", "SM-T220"), "samsung")
+        self.assertEqual(BloatDB.brand_key("Xiaomi", "Redmi Note 13"), "xiaomi")
+        self.assertEqual(BloatDB.brand_key("OPPO", "CPH2483"), "oppo")
+        self.assertEqual(BloatDB.brand_key("motorola", "moto g84"), "motorola")
+        self.assertEqual(BloatDB.brand_key("HUAWEI", "ELS-NX9"), "huawei")
+        self.assertEqual(BloatDB.brand_key("asus", "ASUS_Z01QD"), "asus")
+        self.assertEqual(BloatDB.brand_key("Sony", "XQ-DE72"), "sony")
+        self.assertEqual(BloatDB.brand_key("TCL", "T776B"), "tcl")
+        self.assertEqual(BloatDB.brand_key("Amazon", "AFTKA"), "amazon")
+        db = BloatDB(default_db_dir())
+        self.assertGreater(len(db.brands.get("samsung", [])), 0)
+        self.assertGreater(len(db.brands.get("motorola", [])), 0)
+        self.assertGreater(len(db.brands.get("amazon", [])), 0)
+
     def test_protected_list_overrides_safe_db_tags(self):
         # Packages on the protected list stay KEEP+locked even when a database
         # calls them safe/careful (webview, vending store, partnerbookmarks...).

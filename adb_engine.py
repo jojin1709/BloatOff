@@ -920,6 +920,11 @@ class AdbEngine:
         info = self.device_info()
         bkey = brand_key_from(info["brand"], info["model"])
         self.on_log(f"Phone: {info['brand']} {info['model']} (Android {info['android']})")
+        brand_entries = getattr(db, "brands", {}).get(bkey, []) if db is not None else []
+        if brand_entries:
+            self.on_log(f"Detected {info['brand'] or bkey} — using its {len(brand_entries)}-package brand list on top of the UAD base database.")
+        else:
+            self.on_log(f"Detected {info['brand'] or bkey} — using the generic + UAD base database (no brand-specific list).")
 
         self.on_log("Listing packages (1 call)...")
         packages = self.parse_pm_list(self._shell("pm list packages -f"))

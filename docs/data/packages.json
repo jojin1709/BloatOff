@@ -14800,14 +14800,14 @@
    "reason": "Live wallpapers"
   },
   {
-   "package": "com.huawei.localBackup",
+   "package": "com.huawei.localbackup",
    "category": "safe",
    "brand": "Huawei / Honor",
    "source": "uad",
    "reason": "Backup"
   },
   {
-   "package": "com.huawei.localbackup",
+   "package": "com.huawei.localBackup",
    "category": "safe",
    "brand": "Huawei / Honor",
    "source": "uad",
@@ -25041,14 +25041,14 @@
    "reason": "trusteduiservice"
   },
   {
-   "package": "com.qualcomm.qti.uceShimService",
+   "package": "com.qualcomm.qti.uceshimservice",
    "category": "careful",
    "brand": "Other brands",
    "source": "uad",
    "reason": "The Qualcomm telephony support service that acts as a shim layer between IMS and qualcomm modem stack."
   },
   {
-   "package": "com.qualcomm.qti.uceshimservice",
+   "package": "com.qualcomm.qti.uceShimService",
    "category": "careful",
    "brand": "Other brands",
    "source": "uad",
@@ -38341,14 +38341,14 @@
    "reason": "iWnn IME"
   },
   {
-   "package": "jp.co.omronsoft.mushroom.CommonPhrase",
+   "package": "jp.co.omronsoft.mushroom.commonphrase",
    "category": "safe",
    "brand": "Other brands",
    "source": "uad",
    "reason": "Provides a feature called \"Mushroom\" that is a phrase table shared between Japanese keyboards."
   },
   {
-   "package": "jp.co.omronsoft.mushroom.commonphrase",
+   "package": "jp.co.omronsoft.mushroom.CommonPhrase",
    "category": "safe",
    "brand": "Other brands",
    "source": "uad",

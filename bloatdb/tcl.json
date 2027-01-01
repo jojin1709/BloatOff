@@ -1,0 +1,67 @@
+[
+ {
+  "package": "com.tcl.browser",
+  "category": "safe",
+  "reason": "User-listed TCL/ZTE/Nubia bloat package. Check before removing if unsure."
+ },
+ {
+  "package": "com.tcl.gamecenter",
+  "category": "safe",
+  "reason": "User-listed TCL/ZTE/Nubia bloat package. Check before removing if unsure."
+ },
+ {
+  "package": "com.tcl.theme",
+  "category": "safe",
+  "reason": "User-listed TCL/ZTE/Nubia bloat package. Check before removing if unsure."
+ },
+ {
+  "package": "com.tcl.weather",
+  "category": "safe",
+  "reason": "User-listed TCL/ZTE/Nubia bloat package. Check before removing if unsure."
+ },
+ {
+  "package": "com.tct.gallery",
+  "category": "safe",
+  "reason": "User-listed TCL/ZTE/Nubia bloat package. Check before removing if unsure."
+ },
+ {
+  "package": "com.tct.filemanager",
+  "category": "safe",
+  "reason": "User-listed TCL/ZTE/Nubia bloat package. Check before removing if unsure."
+ },
+ {
+  "package": "com.zte.browser",
+  "category": "safe",
+  "reason": "User-listed TCL/ZTE/Nubia bloat package. Check before removing if unsure."
+ },
+ {
+  "package": "com.zte.music",
+  "category": "safe",
+  "reason": "User-listed TCL/ZTE/Nubia bloat package. Check before removing if unsure."
+ },
+ {
+  "package": "com.zte.gamecenter",
+  "category": "safe",
+  "reason": "User-listed TCL/ZTE/Nubia bloat package. Check before removing if unsure."
+ },
+ {
+  "package": "com.zte.neopower",
+  "category": "safe",
+  "reason": "User-listed TCL/ZTE/Nubia bloat package. Check before removing if unsure."
+ },
+ {
+  "package": "com.nubia.browser",
+  "category": "safe",
+  "reason": "User-listed TCL/ZTE/Nubia bloat package. Check before removing if unsure."
+ },
+ {
+  "package": "com.nubia.gamecenter",
+  "category": "safe",
+  "reason": "User-listed TCL/ZTE/Nubia bloat package. Check before removing if unsure."
+ },
+ {
+  "package": "com.nubia.theme",
+  "category": "safe",
+  "reason": "User-listed TCL/ZTE/Nubia bloat package. Check before removing if unsure."
+ }
+]

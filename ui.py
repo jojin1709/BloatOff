@@ -10,7 +10,7 @@ from PySide6.QtWidgets import (
     QCheckBox, QFrame, QScrollArea, QSizePolicy, QSplitter, QStackedWidget, QStyledItemDelegate, QTableView, QVBoxLayout, QWidget,
 )
 
-from classifier import BloatDB
+from classifier import BloatDB, brand_key_from
 from storage import Store
 
 ACCENT = "#f59e0b"
@@ -1359,7 +1359,12 @@ class MainWindow(QMainWindow):
             self.storage_bar.setValue(pct)
             self.storage_bar.setFormat(
                 f"{fmt_storage(used_kb)} used of {fmt_storage(total_kb)} ({pct}%) · {fmt_storage(free_kb)} free")
-        self.set_status("Phone detected. Ready to scan.")
+        _bkey = brand_key_from(info.get("brand", ""), info.get("model", ""))
+        _brand_n = len(self.db.brands.get(_bkey, []))
+        if _brand_n:
+            self.set_status(f"Phone detected. Using the {brand_disp} bloat list ({_brand_n} brand packages + UAD base) — ready to scan.")
+        else:
+            self.set_status(f"Phone detected. Using the generic + UAD bloat list — ready to scan.")
 
     def _any_worker_running(self):
         return any(w is not None and w.isRunning()
