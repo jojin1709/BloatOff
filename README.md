@@ -1,7 +1,7 @@
 <p align="center"><img src="assets/bloat-off-logo.png" width="220" alt="BloatOff logo"></p>
 <h1 align="center">BloatOff</h1>
 <p align="center"><strong>Remove phone bloat from your PC</strong><br>Your new phone came full of waste apps. Connect it here, see every bloat app, remove them in minutes — safely, with restore.</p>
-<p align="center"><img src="https://img.shields.io/github/v/release/jojin1709/BloatOff" alt="Latest release"> <img src="https://img.shields.io/github/downloads/jojin1709/BloatOff/total" alt="Total downloads"> <img src="https://img.shields.io/badge/platform-Windows%2010%2F11%2064--bit-555555" alt="Windows 10 and 11, 64-bit"> <img src="https://img.shields.io/badge/phone-Android%20%7C%20no%20root%20needed-3DDC84" alt="Android, no root needed"></p>
+<p align="center"><img src="https://img.shields.io/github/v/release/jojin1709/BloatOff" alt="Latest release"> <img src="https://img.shields.io/badge/platform-Windows%2010%2F11%2064--bit-555555" alt="Windows 10 and 11, 64-bit"> <img src="https://img.shields.io/badge/phone-Android%20%7C%20no%20root%20needed-3DDC84" alt="Android, no root needed"> <img src="https://img.shields.io/badge/license-MIT-green" alt="License: MIT"></p>
 
 BloatOff scans your Android phone over USB or Wi-Fi ADB and tags every pre-installed app **SAFE**, **CAREFUL**, or **KEEP** using the Universal Android Debloater list plus curated per-brand databases (Samsung, Xiaomi, OPPO, Vivo, Motorola, Huawei, ASUS, Sony, TCL and more). Tick the waste, press remove, and get your storage back — every removal is backed up first and can be restored with one click. Apps you use daily (WhatsApp, Facebook, your banking apps…) can be locked forever as **MY APP** so they can never be deleted by mistake.
 
@@ -168,15 +168,6 @@ Bug reports and PRs are welcome — include the app's copied log (Working page �
 
 ## License and attribution
 
-BloatOff is developed by **JOJIN JOHN**. Use is governed by the [Terms & Conditions / Disclaimer](TERMS.md) — the software is provided "as is", without warranty; remove apps at your own risk, always keep backups. See also the [Privacy Policy](PRIVACY.md).
+BloatOff is developed by **JOJIN JOHN** and released under the [MIT License](LICENSE). The [Terms & Conditions / Disclaimer](TERMS.md) additionally apply: the software is provided "as is", without warranty; remove apps at your own risk, always keep backups. See also the [Privacy Policy](PRIVACY.md). Contributions are welcome — see [CONTRIBUTING.md](CONTRIBUTING.md).
 
 BloatOff builds on the [Universal Android Debloater](https://github.com/0x192/universal-android-debloater) package lists and Google's official Android platform-tools (ADB). Android is a trademark of Google LLC. All manufacturer names (Samsung, Xiaomi, OPPO, Vivo, Motorola, ASUS, Sony, Huawei, TCL, ZTE, Amazon…) belong to their respective owners. This is an independent project and is not affiliated with any of them.
-
-## Star history
-
-<a href="https://gitstars.io/repo/github/jojin1709/BloatOff">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://gitstars.io/api/embed/gitstars.svg?provider=github&repo=jojin1709/BloatOff&theme=dark&range=90d&metric=stars">
-    <img alt="GitHub star history for jojin1709/BloatOff" src="https://gitstars.io/api/embed/gitstars.svg?provider=github&repo=jojin1709/BloatOff&theme=light&range=90d&metric=stars">
-  </picture>
-</a>
