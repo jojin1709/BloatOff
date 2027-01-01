@@ -111,6 +111,9 @@ PROTECTED_PACKAGES = {
     "com.amazon.ftv.screensaver", "com.amazon.cast.sink", "com.amazon.dialservice",
     "com.amazon.device.sync", "com.amazon.tv.notificationcenter",
     "com.amazon.tv.legal", "com.amazon.tv.privacy", "com.amazon.tv.account",
+    "com.amazon.venezia", "com.amazon.tv.livetv", "com.amazon.mediatek.livetv",
+    "com.amazon.franktvinput", "com.amazon.tifobserver", "com.amazon.tv.matter",
+    "com.amazon.tv.mattercohost",
 }
 
 ESSENTIAL_EXACT = {

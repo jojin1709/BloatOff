@@ -1,5 +1,5 @@
 {
- "total": 5532,
+ "total": 5584,
  "packages": [
   {
    "package": "air.com.playtika.slotomania",
@@ -1451,11 +1451,32 @@
    "reason": "Amazon Assistant Attribution. A spyware again !"
   },
   {
+   "package": "com.amazon.adep",
+   "category": "safe",
+   "brand": "Amazon",
+   "source": "user_list",
+   "reason": "User-listed Fire TV / Android TV package. Check before removing if unsure."
+  },
+  {
+   "package": "com.amazon.advertisingidsettings",
+   "category": "safe",
+   "brand": "Amazon",
+   "source": "user_list",
+   "reason": "User-listed Fire TV / Android TV package. Check before removing if unsure."
+  },
+  {
    "package": "com.amazon.amazonvideo.livingroom",
    "category": "safe",
    "brand": "Amazon",
    "source": "uad",
    "reason": "Prime video"
+  },
+  {
+   "package": "com.amazon.android.service.networkmonitor",
+   "category": "safe",
+   "brand": "Amazon",
+   "source": "user_list",
+   "reason": "User-listed Fire TV / Android TV package. Check before removing if unsure."
   },
   {
    "package": "com.amazon.appmanager",
@@ -1472,11 +1493,123 @@
    "reason": "Amazon Prime Video (https://play.google.com/store/apps/details?id=com.amazon.avod.thirdpartyclient)"
   },
   {
+   "package": "com.amazon.bueller.music",
+   "category": "safe",
+   "brand": "Amazon",
+   "source": "user_list",
+   "reason": "User-listed Fire TV / Android TV package. Check before removing if unsure."
+  },
+  {
+   "package": "com.amazon.bueller.photos",
+   "category": "safe",
+   "brand": "Amazon",
+   "source": "user_list",
+   "reason": "User-listed Fire TV / Android TV package. Check before removing if unsure."
+  },
+  {
+   "package": "com.amazon.client.metrics",
+   "category": "safe",
+   "brand": "Amazon",
+   "source": "user_list",
+   "reason": "User-listed Fire TV / Android TV package. Check before removing if unsure."
+  },
+  {
+   "package": "com.amazon.client.metrics.api",
+   "category": "safe",
+   "brand": "Amazon",
+   "source": "user_list",
+   "reason": "User-listed Fire TV / Android TV package. Check before removing if unsure."
+  },
+  {
+   "package": "com.amazon.cloud9",
+   "category": "safe",
+   "brand": "Amazon",
+   "source": "user_list",
+   "reason": "User-listed Fire TV / Android TV package. Check before removing if unsure."
+  },
+  {
    "package": "com.amazon.clouddrive.photos",
    "category": "safe",
    "brand": "Amazon",
    "source": "uad",
    "reason": "Amazon Photos (https://play.google.com/store/apps/details?id=com.amazon.clouddrive.photos)"
+  },
+  {
+   "package": "com.amazon.connectivitydiag",
+   "category": "safe",
+   "brand": "Amazon",
+   "source": "user_list",
+   "reason": "User-listed Fire TV / Android TV package. Check before removing if unsure."
+  },
+  {
+   "package": "com.amazon.device.crashmanager",
+   "category": "safe",
+   "brand": "Amazon",
+   "source": "user_list",
+   "reason": "User-listed Fire TV / Android TV package. Check before removing if unsure."
+  },
+  {
+   "package": "com.amazon.device.logmanager",
+   "category": "safe",
+   "brand": "Amazon",
+   "source": "user_list",
+   "reason": "User-listed Fire TV / Android TV package. Check before removing if unsure."
+  },
+  {
+   "package": "com.amazon.device.metrics",
+   "category": "safe",
+   "brand": "Amazon",
+   "source": "user_list",
+   "reason": "User-listed Fire TV / Android TV package. Check before removing if unsure."
+  },
+  {
+   "package": "com.amazon.dp.logger",
+   "category": "safe",
+   "brand": "Amazon",
+   "source": "user_list",
+   "reason": "User-listed Fire TV / Android TV package. Check before removing if unsure."
+  },
+  {
+   "package": "com.amazon.dummy.application",
+   "category": "safe",
+   "brand": "Amazon",
+   "source": "user_list",
+   "reason": "User-listed Fire TV / Android TV package. Check before removing if unsure."
+  },
+  {
+   "package": "com.amazon.dummy.ota",
+   "category": "safe",
+   "brand": "Amazon",
+   "source": "user_list",
+   "reason": "User-listed Fire TV / Android TV package. Check before removing if unsure."
+  },
+  {
+   "package": "com.amazon.dummy.screensaver",
+   "category": "safe",
+   "brand": "Amazon",
+   "source": "user_list",
+   "reason": "User-listed Fire TV / Android TV package. Check before removing if unsure."
+  },
+  {
+   "package": "com.amazon.firespotlight",
+   "category": "safe",
+   "brand": "Amazon",
+   "source": "user_list",
+   "reason": "User-listed Fire TV / Android TV package. Check before removing if unsure."
+  },
+  {
+   "package": "com.amazon.ftv.glorialist",
+   "category": "safe",
+   "brand": "Amazon",
+   "source": "user_list",
+   "reason": "User-listed Fire TV / Android TV package. Check before removing if unsure."
+  },
+  {
+   "package": "com.amazon.ftvads.deeplinking",
+   "category": "safe",
+   "brand": "Amazon",
+   "source": "user_list",
+   "reason": "User-listed Fire TV / Android TV package. Check before removing if unsure."
   },
   {
    "package": "com.amazon.fv",
@@ -1486,11 +1619,67 @@
    "reason": "Amazon App suite. Provides access to Amazon digital content"
   },
   {
+   "package": "com.amazon.gamehub",
+   "category": "safe",
+   "brand": "Amazon",
+   "source": "user_list",
+   "reason": "User-listed Fire TV / Android TV package. Check before removing if unsure."
+  },
+  {
+   "package": "com.amazon.hedwig",
+   "category": "safe",
+   "brand": "Amazon",
+   "source": "user_list",
+   "reason": "User-listed Fire TV / Android TV package. Check before removing if unsure."
+  },
+  {
+   "package": "com.amazon.hybridadidservice",
+   "category": "safe",
+   "brand": "Amazon",
+   "source": "user_list",
+   "reason": "User-listed Fire TV / Android TV package. Check before removing if unsure."
+  },
+  {
    "package": "com.amazon.kindle",
    "category": "safe",
    "brand": "Amazon",
    "source": "uad",
    "reason": "Amazon Kindle (https://play.google.com/store/apps/details?id=com.amazon.kindle)"
+  },
+  {
+   "package": "com.amazon.kindle.kso",
+   "category": "safe",
+   "brand": "Amazon",
+   "source": "user_list",
+   "reason": "User-listed Fire TV / Android TV package. Check before removing if unsure."
+  },
+  {
+   "package": "com.amazon.kso.blackbird",
+   "category": "safe",
+   "brand": "Amazon",
+   "source": "user_list",
+   "reason": "User-listed Fire TV / Android TV package. Check before removing if unsure."
+  },
+  {
+   "package": "com.amazon.media.recommendations",
+   "category": "safe",
+   "brand": "Amazon",
+   "source": "user_list",
+   "reason": "User-listed Fire TV / Android TV package. Check before removing if unsure."
+  },
+  {
+   "package": "com.amazon.minerva.client.api",
+   "category": "safe",
+   "brand": "Amazon",
+   "source": "user_list",
+   "reason": "User-listed Fire TV / Android TV package. Check before removing if unsure."
+  },
+  {
+   "package": "com.amazon.minitv.android.app",
+   "category": "safe",
+   "brand": "Amazon",
+   "source": "user_list",
+   "reason": "User-listed Fire TV / Android TV package. Check before removing if unsure."
   },
   {
    "package": "com.amazon.mp3",
@@ -1521,11 +1710,172 @@
    "reason": "Amazon Shopping (https://play.google.com/store/apps/details?id=com.amazon.mShop.android.shopping)"
   },
   {
+   "package": "com.amazon.naatyam",
+   "category": "safe",
+   "brand": "Amazon",
+   "source": "user_list",
+   "reason": "User-listed Fire TV / Android TV package. Check before removing if unsure."
+  },
+  {
+   "package": "com.amazon.ods.kindleconnect",
+   "category": "safe",
+   "brand": "Amazon",
+   "source": "user_list",
+   "reason": "User-listed Fire TV / Android TV package. Check before removing if unsure."
+  },
+  {
+   "package": "com.amazon.perfcollection",
+   "category": "safe",
+   "brand": "Amazon",
+   "source": "user_list",
+   "reason": "User-listed Fire TV / Android TV package. Check before removing if unsure."
+  },
+  {
+   "package": "com.amazon.recess",
+   "category": "safe",
+   "brand": "Amazon",
+   "source": "user_list",
+   "reason": "User-listed Fire TV / Android TV package. Check before removing if unsure."
+  },
+  {
+   "package": "com.amazon.shoptv.client",
+   "category": "safe",
+   "brand": "Amazon",
+   "source": "user_list",
+   "reason": "User-listed Fire TV / Android TV package. Check before removing if unsure."
+  },
+  {
+   "package": "com.amazon.shoptv.firetv.client",
+   "category": "safe",
+   "brand": "Amazon",
+   "source": "user_list",
+   "reason": "User-listed Fire TV / Android TV package. Check before removing if unsure."
+  },
+  {
+   "package": "com.amazon.sneakpeek",
+   "category": "safe",
+   "brand": "Amazon",
+   "source": "user_list",
+   "reason": "User-listed Fire TV / Android TV package. Check before removing if unsure."
+  },
+  {
+   "package": "com.amazon.spotify.mediabrowserservice",
+   "category": "safe",
+   "brand": "Amazon",
+   "source": "user_list",
+   "reason": "User-listed Fire TV / Android TV package. Check before removing if unsure."
+  },
+  {
+   "package": "com.amazon.stillwatching.activity",
+   "category": "safe",
+   "brand": "Amazon",
+   "source": "user_list",
+   "reason": "User-listed Fire TV / Android TV package. Check before removing if unsure."
+  },
+  {
+   "package": "com.amazon.storm.lightning.tutorial",
+   "category": "safe",
+   "brand": "Amazon",
+   "source": "user_list",
+   "reason": "User-listed Fire TV / Android TV package. Check before removing if unsure."
+  },
+  {
+   "package": "com.amazon.tahoe",
+   "category": "safe",
+   "brand": "Amazon",
+   "source": "user_list",
+   "reason": "User-listed Fire TV / Android TV package. Check before removing if unsure."
+  },
+  {
+   "package": "com.amazon.tmm.tutorial",
+   "category": "safe",
+   "brand": "Amazon",
+   "source": "user_list",
+   "reason": "User-listed Fire TV / Android TV package. Check before removing if unsure."
+  },
+  {
+   "package": "com.amazon.tv.acr",
+   "category": "safe",
+   "brand": "Amazon",
+   "source": "user_list",
+   "reason": "User-listed Fire TV / Android TV package. Check before removing if unsure."
+  },
+  {
+   "package": "com.amazon.tv.csapp",
+   "category": "safe",
+   "brand": "Amazon",
+   "source": "user_list",
+   "reason": "User-listed Fire TV / Android TV package. Check before removing if unsure."
+  },
+  {
+   "package": "com.amazon.tv.democontent.provider",
+   "category": "safe",
+   "brand": "Amazon",
+   "source": "user_list",
+   "reason": "User-listed Fire TV / Android TV package. Check before removing if unsure."
+  },
+  {
+   "package": "com.amazon.tv.easyupgrade",
+   "category": "safe",
+   "brand": "Amazon",
+   "source": "user_list",
+   "reason": "User-listed Fire TV / Android TV package. Check before removing if unsure."
+  },
+  {
+   "package": "com.amazon.tv.ffsprovisioneeclient",
+   "category": "safe",
+   "brand": "Amazon",
+   "source": "user_list",
+   "reason": "User-listed Fire TV / Android TV package. Check before removing if unsure."
+  },
+  {
+   "package": "com.amazon.tv.ftvambient",
+   "category": "safe",
+   "brand": "Amazon",
+   "source": "user_list",
+   "reason": "User-listed Fire TV / Android TV package. Check before removing if unsure."
+  },
+  {
+   "package": "com.amazon.tv.fw.metrics",
+   "category": "safe",
+   "brand": "Amazon",
+   "source": "user_list",
+   "reason": "User-listed Fire TV / Android TV package. Check before removing if unsure."
+  },
+  {
+   "package": "com.amazon.tv.website_launcher",
+   "category": "safe",
+   "brand": "Amazon",
+   "source": "user_list",
+   "reason": "User-listed Fire TV / Android TV package. Check before removing if unsure."
+  },
+  {
    "package": "com.amazon.venezia",
-   "category": "careful",
+   "category": "keep",
    "brand": "Amazon",
    "source": "uad",
-   "reason": "Amazon AppStore"
+   "reason": "Protected core system service (Android/Google/Samsung). Removing it can break calling, the home screen, app installs or the keyboard."
+  },
+  {
+   "package": "com.amazon.videoads.app",
+   "category": "safe",
+   "brand": "Amazon",
+   "source": "user_list",
+   "reason": "User-listed Fire TV / Android TV package. Check before removing if unsure."
+  },
+  {
+   "package": "com.amazon.whisperjoin.middleware.v2.np",
+   "category": "safe",
+   "brand": "Amazon",
+   "source": "user_list",
+   "reason": "User-listed Fire TV / Android TV package. Check before removing if unsure."
+  },
+  {
+   "package": "com.amazon.wirelessmetrics.service",
+   "category": "safe",
+   "brand": "Amazon",
+   "source": "user_list",
+   "reason": "User-listed Fire TV / Android TV package. Check before removing if unsure."
   },
   {
    "package": "com.americanexpress.plenti",
@@ -9396,6 +9746,13 @@
    "reason": "Chinese app that spoofs as a Singapore financial and/or payment app to show advertisement notifications (mostly loans)"
   },
   {
+   "package": "com.fireos.usagestats.proxy",
+   "category": "safe",
+   "brand": "Other brands",
+   "source": "user_list",
+   "reason": "User-listed Fire TV / Android TV package. Check before removing if unsure."
+  },
+  {
    "package": "com.fitbit.FitbitMobile",
    "category": "safe",
    "brand": "Other brands",
@@ -11081,6 +11438,13 @@
    "brand": "Google / AOSP",
    "source": "uad",
    "reason": "Google Now Launcher (https://play.google.com/store/apps/details?id=com.google.android.launcher)"
+  },
+  {
+   "package": "com.google.android.leanbacklauncher",
+   "category": "careful",
+   "brand": "Google / AOSP",
+   "source": "user_list",
+   "reason": "User-listed Fire TV / Android TV package. Check before removing if unsure."
   },
   {
    "package": "com.google.android.location",
@@ -30130,14 +30494,14 @@
    "reason": "Samsung Japanese keyboard"
   },
   {
-   "package": "com.sec.android.kies",
+   "package": "com.sec.android.Kies",
    "category": "safe",
    "brand": "Samsung",
    "source": "uad",
    "reason": "Required for connecting your device to Samsung Kies, Samsung's long discontinued iTunes competitor. Everything that can be done with Kies can be done with ADB o"
   },
   {
-   "package": "com.sec.android.Kies",
+   "package": "com.sec.android.kies",
    "category": "safe",
    "brand": "Samsung",
    "source": "uad",

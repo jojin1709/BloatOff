@@ -340,6 +340,7 @@ class ProtectionTests(unittest.TestCase):
                     "com.android.providers.partnerbookmarks", "com.samsung.android.honeyboard",
                     "com.samsung.android.samsungpass", "com.samsung.android.easysetup",
                     "com.sec.android.rilservicemodeapp", "com.amazon.tv.launcher",
+                    "com.amazon.venezia", "com.amazon.tv.livetv", "com.amazon.tv.matter",
                     "com.qti.telephonyservice", "com.android.hotspot2.osulogin"):
             app = AppItem(package=pkg, system=True)
             classify(app, db, "samsung")
