@@ -12,7 +12,7 @@ from ui import MainWindow
 
 def main():
     app = QApplication(sys.argv)
-    win = MainWindow(demo=False)
+    win = MainWindow()
     win.show()
 
     def snap():

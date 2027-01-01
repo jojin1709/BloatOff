@@ -421,7 +421,7 @@ class ActionWorker(QThread):
                 try:
                     from adb_engine import AdbEngine
                     reason = AdbEngine.clean_pm_error(raw)
-                except Exception:  # noqa: BLE001 (demo engine path)
+                except Exception:  # noqa: BLE001
                     reason = "phone refused"
                 msg = f"couldn't remove — {reason}"
                 fail += 1
@@ -926,7 +926,7 @@ class PhoneHero(QWidget):
 
 # ---------------------------------------------------------------- window
 class MainWindow(QMainWindow):
-    def __init__(self, demo=False):
+    def __init__(self):
         super().__init__()
         self.setWindowTitle("BloatOff — Remove phone bloat from your PC")
         self.setWindowIcon(_app_icon())
@@ -935,7 +935,6 @@ class MainWindow(QMainWindow):
         _geo = QApplication.primaryScreen().availableGeometry()
         self.move(_geo.center() - self.rect().center())
         self.setStyleSheet(QSS)
-        self.demo = demo
         self.db = BloatDB(os.path.join(os.path.dirname(os.path.abspath(__file__)), "bloatdb"))
         self.store = Store()
         self.engine = None
@@ -948,15 +947,6 @@ class MainWindow(QMainWindow):
         self.action_worker = None
         self._build_ui()
         self._connect_model_signals()
-        if demo:
-            self._make_demo_engine()
-            self.detect_phone()
-
-    # -- engine helpers ---------------------------------------------------
-    def _make_demo_engine(self):
-        from demo_data import DemoEngine
-        self.engine = DemoEngine(on_log=lambda m: None)
-        return self.engine
 
     def real_engine(self):
         from adb_engine import AdbEngine
@@ -1304,8 +1294,6 @@ class MainWindow(QMainWindow):
     def _detect_and_scan(self):
         """Auto-flow after Wi-Fi connect: detect phone, then go straight to scanning."""
         self.detect_phone()
-        if self.demo:
-            return  # detect_phone already auto-starts demo scan
         if self.btn_scan.isEnabled():
             # Brief pause so the connected animation + device details are visible, then auto-scan.
             self.set_status("Connected! Starting scan…")
@@ -1316,22 +1304,19 @@ class MainWindow(QMainWindow):
         self.btn_detect.setEnabled(False)
         QApplication.processEvents()
         try:
-            if self.demo or self.engine is None:
-                if self.demo:
-                    self.engine = self._make_demo_engine()
-                else:
-                    self.engine = self.real_engine()
-                    try:
-                        self.engine.require_device()
-                    except Exception:
-                        # No USB device: auto-find the paired phone on Wi-Fi via mDNS and connect it.
-                        self.lbl_warn.setText("No USB phone — searching Wi-Fi for your paired phone…")
-                        QApplication.processEvents()
-                        ok, _addr = self.engine.discover_and_connect(
-                            on_log=lambda m: self.lbl_warn.setText(str(m)))
-                        if not ok:
-                            raise
-                        self.engine.require_device()
+            if self.engine is None:
+                self.engine = self.real_engine()
+                try:
+                    self.engine.require_device()
+                except Exception:
+                    # No USB device: auto-find the paired phone on Wi-Fi via mDNS and connect it.
+                    self.lbl_warn.setText("No USB phone — searching Wi-Fi for your paired phone…")
+                    QApplication.processEvents()
+                    ok, _addr = self.engine.discover_and_connect(
+                        on_log=lambda m: self.lbl_warn.setText(str(m)))
+                    if not ok:
+                        raise
+                    self.engine.require_device()
             info = self.engine.device_info()
         except Exception as e:  # noqa: BLE001
             self.device = None
@@ -1374,18 +1359,6 @@ class MainWindow(QMainWindow):
             self.storage_bar.setFormat(
                 f"{fmt_storage(used_kb)} used of {fmt_storage(total_kb)} ({pct}%) · {fmt_storage(free_kb)} free")
         self.set_status("Phone detected. Ready to scan.")
-        if self.demo:
-            self.start_scan()
-
-    def start_demo_scan(self):
-        self.demo = True
-        if hasattr(self, "phone_hero"):
-            self.phone_hero.set_connected(True, "Demo Phone")
-        self.engine = self._make_demo_engine()
-        self.device = self.engine.device_info()
-        self.lbl_device.setText(self.device["model"] + " (DEMO)")
-        self.btn_scan.setEnabled(True)
-        self.start_scan()
 
     def _any_worker_running(self):
         return any(w is not None and w.isRunning()
@@ -1431,12 +1404,8 @@ class MainWindow(QMainWindow):
         self._show_page(self.scan_page)
         self.scan_log.clear()
         self.scan_count.setText("0 apps found")
-        if self.demo:
-            from demo_data import DemoEngine
-            self.engine = DemoEngine()
-        else:
-            from adb_engine import AdbEngine
-            self.engine = AdbEngine()
+        from adb_engine import AdbEngine
+        self.engine = AdbEngine()
         self.scan_worker = ScanWorker(self.engine, self.db)
         _w = self.scan_worker  # identity guard: stale workers can never write to the UI
         self.scan_worker.log.connect(lambda m, w=_w: self._scan_log(m) if self.scan_worker is w else None)

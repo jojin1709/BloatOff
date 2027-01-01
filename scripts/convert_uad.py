@@ -13,8 +13,9 @@ import json
 import os
 
 HERE = os.path.dirname(os.path.abspath(__file__))
+ROOT = os.path.dirname(HERE)
 SRC = os.path.join(HERE, "uad_lists.json")
-DST = os.path.join(HERE, "bloatdb", "uad.json")
+DST = os.path.join(ROOT, "bloatdb", "uad.json")
 
 MAP = {"Recommended": "safe", "Advanced": "careful", "Expert": "careful", "Unsafe": "keep"}
 

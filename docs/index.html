@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BloatOff — Remove phone bloat from your PC</title>
+<meta name="description" content="Connect your Android phone to your PC, scan it, see every bloat app tagged SAFE / CAREFUL / KEEP, remove the waste in bulk, restore anytime. No root. All data stays local.">
+<meta property="og:title" content="BloatOff — Remove phone bloat from your PC">
+<meta property="og:description" content="Scan your Android phone over USB or Wi-Fi ADB, remove pre-installed waste safely, restore anytime. No root needed.">
+<meta property="og:image" content="assets/logo.png">
+<link rel="icon" href="assets/logo.png">
+<style>
+  :root{
+    --void:#000000; --panel:#111111; --panel2:#1a1a1a; --line:#262626;
+    --amber:#f59e0b; --amber-bright:#fbbf24; --text:#fafafa; --muted:#a3a3a3;
+    --sky:#38bdf8; --red:#f87171; --danger:#b91c1c;
+    --radius:14px;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0; background:var(--void); color:var(--text);
+    font-family:"Segoe UI", system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif;
+    font-size:17px; line-height:1.65;
+    -webkit-font-smoothing:antialiased;
+  }
+  a{color:var(--amber-bright)}
+  a:hover{color:var(--amber)}
+  :focus-visible{outline:2px solid var(--amber); outline-offset:3px; border-radius:6px}
+  .wrap{max-width:1080px; margin:0 auto; padding:0 24px}
+
+  /* ---------- header ---------- */
+  header.site{
+    position:sticky; top:0; z-index:10;
+    background:rgba(0,0,0,.86); backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--line);
+  }
+  .site-bar{display:flex; align-items:center; gap:14px; padding:12px 0}
+  .site-bar .brand{display:flex; align-items:center; gap:12px; text-decoration:none; color:var(--text)}
+  .site-bar img{width:38px; height:38px; border-radius:9px}
+  .site-bar .name{font-weight:800; font-size:19px; letter-spacing:-.02em}
+  .site-bar .name span{color:var(--amber)}
+  .site-bar nav{margin-left:auto; display:flex; gap:22px; align-items:center}
+  .site-bar nav a{color:var(--muted); text-decoration:none; font-size:15px}
+  .site-bar nav a:hover{color:var(--text)}
+  .btn{
+    display:inline-flex; align-items:center; gap:9px;
+    background:var(--amber); color:#1c1917; font-weight:700; font-size:16px;
+    padding:13px 24px; border-radius:10px; text-decoration:none; border:1px solid var(--amber);
+    transition:background .15s ease, transform .15s ease;
+  }
+  .btn:hover{background:var(--amber-bright); color:#1c1917}
+  .btn:active{transform:translateY(1px)}
+  .btn.ghost{background:transparent; color:var(--text); border-color:#3a3a3a}
+  .btn.ghost:hover{border-color:var(--amber); color:var(--amber-bright)}
+  .btn.small{padding:9px 18px; font-size:15px}
+
+  /* ---------- hero ---------- */
+  .hero{padding:72px 0 30px}
+  .hero-grid{display:grid; grid-template-columns:minmax(0,1.05fr) minmax(0,1fr); gap:48px; align-items:center}
+  .hero .logo-big{width:150px; height:150px; border-radius:22px; margin-bottom:26px}
+  h1{font-size:clamp(38px,5.2vw,58px); line-height:1.08; letter-spacing:-.03em; font-weight:800; margin:0 0 18px}
+  h1 .amber{color:var(--amber)}
+  .hero p.lede{color:var(--muted); font-size:19px; margin:0 0 30px; max-width:52ch}
+  .hero-ctas{display:flex; gap:14px; flex-wrap:wrap; align-items:center}
+  .hero-note{color:var(--muted); font-size:14px; margin-top:16px}
+
+  /* ---------- interactive mock table ---------- */
+  .mock{
+    background:var(--panel); border:1px solid var(--line); border-radius:var(--radius);
+    overflow:hidden; box-shadow:0 30px 80px rgba(245,158,11,.10);
+  }
+  .mock-head{
+    display:flex; align-items:center; gap:10px; padding:14px 18px;
+    border-bottom:1px solid var(--line); background:#0a0a0a;
+  }
+  .mock-head .dots{display:flex; gap:7px}
+  .mock-head .dots i{width:11px; height:11px; border-radius:50%; background:#333; display:block}
+  .mock-head .dots i:first-child{background:var(--amber)}
+  .mock-title{font-size:13px; color:var(--muted); font-weight:600}
+  .mock-freed{margin-left:auto; color:var(--amber-bright); font-size:13px; font-weight:700}
+  .mock table{width:100%; border-collapse:collapse; font-size:14px}
+  .mock th{
+    text-align:left; color:var(--muted); font-size:12px; font-weight:700;
+    padding:10px 12px; border-bottom:1px solid var(--line); background:#0d0d0d;
+  }
+  .mock td{padding:9px 12px; border-bottom:1px solid #1a1a1a; vertical-align:middle}
+  .mock tr:last-child td{border-bottom:none}
+  .mock tr.sel td{background:rgba(245,158,11,.13)}
+  .mock .pkg{font-family:Consolas,"Cascadia Mono",monospace; font-size:12.5px; color:var(--muted)}
+  .mock .size{text-align:right; font-variant-numeric:tabular-nums; white-space:nowrap}
+  .tag{font-weight:800; font-size:12.5px; letter-spacing:.02em; white-space:nowrap}
+  .tag.safe,.tag.myapp{color:var(--sky)}
+  .tag.careful{color:var(--amber)}
+  .tag.keep{color:var(--red)}
+  .mock input[type=checkbox]{
+    appearance:none; width:22px; height:22px; border-radius:6px; margin:0;
+    border:2px solid #525252; background:#0a0a0a; cursor:pointer; position:relative; flex:none;
+  }
+  .mock input[type=checkbox]:checked{background:var(--amber); border-color:var(--amber)}
+  .mock input[type=checkbox]:checked::after{
+    content:""; position:absolute; left:6px; top:2px; width:6px; height:11px;
+    border:solid #000; border-width:0 3px 3px 0; transform:rotate(42deg);
+  }
+  .mock input[type=checkbox]:disabled{opacity:.38; cursor:not-allowed}
+  .mock-foot{
+    display:flex; align-items:center; gap:12px; flex-wrap:wrap;
+    padding:14px 18px; border-top:1px solid var(--line); background:#0a0a0a;
+  }
+  .mock-foot .selinfo{font-size:14px; color:var(--muted); margin-right:auto}
+  .mock-foot .selinfo b{color:var(--text)}
+  .mini-btn{
+    background:var(--panel2); color:var(--text); border:1px solid #333; border-radius:8px;
+    padding:9px 16px; font-size:14px; font-weight:600; cursor:pointer; font-family:inherit;
+  }
+  .mini-btn:hover{border-color:var(--amber); color:var(--amber-bright)}
+  .mini-btn.primary{background:var(--amber); border-color:var(--amber); color:#1c1917}
+  .mini-btn.primary:hover{background:var(--amber-bright); color:#1c1917}
+  .mock-hint{color:var(--muted); font-size:13px; text-align:center; margin-top:12px}
+
+  /* ---------- generic sections ---------- */
+  section{padding:64px 0}
+  h2{font-size:clamp(28px,3.6vw,38px); letter-spacing:-.025em; font-weight:800; margin:0 0 14px}
+  .section-lede{color:var(--muted); max-width:64ch; margin:0 0 36px}
+  .rule{height:1px; background:var(--line); margin:0}
+
+  /* steps */
+  .steps{display:grid; grid-template-columns:repeat(3,1fr); gap:18px}
+  .step{background:var(--panel); border:1px solid var(--line); border-radius:var(--radius); padding:24px}
+  .step .n{
+    width:34px; height:34px; border-radius:50%; background:var(--amber); color:#1c1917;
+    display:flex; align-items:center; justify-content:center; font-weight:800; font-size:16px; margin-bottom:14px;
+  }
+  .step h3{margin:0 0 8px; font-size:18px}
+  .step p{margin:0; color:var(--muted); font-size:15px}
+
+  /* features */
+  .feats{display:grid; grid-template-columns:repeat(2,1fr); gap:18px}
+  .feat{border-left:3px solid var(--amber); background:var(--panel); border:1px solid var(--line); border-left:3px solid var(--amber); border-radius:12px; padding:20px 22px}
+  .feat h3{margin:0 0 6px; font-size:17px}
+  .feat p{margin:0; color:var(--muted); font-size:15px}
+
+  /* tags legend */
+  .legend{width:100%; border-collapse:collapse; background:var(--panel); border:1px solid var(--line); border-radius:var(--radius); overflow:hidden}
+  .legend th,.legend td{padding:15px 18px; text-align:left; border-bottom:1px solid #1c1c1c; font-size:15px}
+  .legend tr:last-child td{border-bottom:none}
+  .legend th{color:var(--muted); font-size:13px; background:#0d0d0d}
+  .legend td.meaning{color:var(--muted)}
+
+  /* download */
+  .dl-grid{display:grid; grid-template-columns:1.2fr .8fr; gap:18px}
+  .dl-main{background:var(--panel); border:1px solid var(--amber); border-radius:var(--radius); padding:28px}
+  .dl-main h3{margin:0 0 8px; font-size:20px}
+  .dl-main p{color:var(--muted); margin:0 0 20px; font-size:15px}
+  .dl-side{background:var(--panel); border:1px solid var(--line); border-radius:var(--radius); padding:28px}
+  .dl-side h3{margin:0 0 14px; font-size:17px}
+  .dl-side ul{margin:0; padding-left:18px; color:var(--muted); font-size:15px}
+  .dl-side li{margin-bottom:8px}
+  .dl-note{color:var(--muted); font-size:14px; margin-top:16px}
+
+  /* faq */
+  details{background:var(--panel); border:1px solid var(--line); border-radius:12px; margin-bottom:12px}
+  details[open]{border-color:#3a3a3a}
+  summary{cursor:pointer; padding:17px 20px; font-weight:700; font-size:16px; list-style:none}
+  summary::-webkit-details-marker{display:none}
+  summary::after{content:"+"; float:right; color:var(--amber); font-size:20px; line-height:1}
+  details[open] summary::after{content:"−"}
+  details .a{padding:0 20px 18px; color:var(--muted); font-size:15px}
+  details .a p{margin:0}
+
+  footer{border-top:1px solid var(--line); padding:44px 0 54px; color:var(--muted); font-size:14px}
+  .foot-grid{display:flex; gap:26px; flex-wrap:wrap; align-items:flex-start}
+  .foot-brand{display:flex; align-items:center; gap:12px; color:var(--text)}
+  .foot-brand img{width:40px; height:40px; border-radius:9px}
+  footer nav{display:flex; gap:20px; flex-wrap:wrap; margin-left:auto}
+  footer nav a{color:var(--muted); text-decoration:none}
+  footer nav a:hover{color:var(--amber-bright)}
+  .credit{margin-top:26px; color:var(--muted)}
+  .credit b{color:var(--amber)}
+
+  @media (max-width:900px){
+    .hero-grid{grid-template-columns:1fr; gap:36px}
+    .steps,.feats,.dl-grid{grid-template-columns:1fr}
+    .site-bar nav a.hide-m{display:none}
+    .mock .pkg{max-width:150px; overflow:hidden; text-overflow:ellipsis}
+  }
+  @media (prefers-reduced-motion:reduce){
+    html{scroll-behavior:auto}
+    *{transition:none !important}
+  }
+</style>
+</head>
+<body>
+
+<header class="site">
+  <div class="wrap site-bar">
+    <a class="brand" href="#top">
+      <img src="assets/logo.png" alt="BloatOff logo">
+      <span class="name">Bloat<span>Off</span></span>
+    </a>
+    <nav>
+      <a class="hide-m" href="#how">How it works</a>
+      <a class="hide-m" href="#safety">Safety tags</a>
+      <a class="hide-m" href="#faq">FAQ</a>
+      <a class="btn small" href="https://github.com/jojin1709/BloatOff/releases/latest">Download</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+  <div class="wrap hero">
+    <div class="hero-grid">
+      <div>
+        <img class="logo-big" src="assets/logo.png" alt="BloatOff — Android mascot throwing bloat apps into a recycle bin">
+        <h1>Your new phone came full of waste. <span class="amber">Remove it from your PC.</span></h1>
+        <p class="lede">Connect your Android phone by USB or Wi-Fi, scan every pre-installed app, remove the bloat in bulk — and restore anything with one click. No root. No cable wrestling with codes. Nothing leaves your PC.</p>
+        <div class="hero-ctas">
+          <a class="btn" href="https://github.com/jojin1709/BloatOff/releases/latest">Download for Windows</a>
+          <a class="btn ghost" href="https://github.com/jojin1709/BloatOff">View on GitHub</a>
+        </div>
+        <p class="hero-note">Free &amp; open source · Windows 10/11 64-bit · ADB bundled in the installer</p>
+      </div>
+
+      <div>
+        <div class="mock" aria-label="Interactive preview of the BloatOff results table">
+          <div class="mock-head">
+            <span class="dots"><i></i><i></i><i></i></span>
+            <span class="mock-title">Scan Results — try it yourself</span>
+            <span class="mock-freed" id="freedLabel">123 waste apps</span>
+          </div>
+          <table>
+            <thead><tr><th style="width:38px"></th><th>App</th><th>Package</th><th style="text-align:right">Size</th><th>Tag</th></tr></thead>
+            <tbody id="mockBody">
+              <tr data-mb="120.2" data-tag="myapp"><td><input type="checkbox" disabled aria-label="Chrome is protected as MY APP"></td><td>Chrome</td><td class="pkg">com.android.chrome</td><td class="size">120.2 MB</td><td><span class="tag myapp">MY APP</span></td></tr>
+              <tr data-mb="180.4" data-tag="safe"><td><input type="checkbox" class="tick" aria-label="Tick Galaxy Store for removal"></td><td>Galaxy Store</td><td class="pkg">com.samsung.android.app.samsungapps</td><td class="size">180.4 MB</td><td><span class="tag safe">SAFE</span></td></tr>
+              <tr data-mb="66.5" data-tag="safe"><td><input type="checkbox" class="tick" aria-label="Tick Samsung Apps update service for removal"></td><td>Galaxy Apps Update</td><td class="pkg">com.sec.android.app.samsungapps</td><td class="size">66.5 MB</td><td><span class="tag safe">SAFE</span></td></tr>
+              <tr data-mb="19.0" data-tag="careful"><td><input type="checkbox" class="tick" aria-label="Tick SmartThings Framework for removal"></td><td>SmartThings Framework</td><td class="pkg">com.samsung.android.smartthings</td><td class="size">19.0 MB</td><td><span class="tag careful">CAREFUL</span></td></tr>
+              <tr data-mb="42.8" data-tag="careful"><td><input type="checkbox" class="tick" aria-label="Tick Game Booster for removal"></td><td>Game Booster</td><td class="pkg">com.samsung.android.game.gos</td><td class="size">42.8 MB</td><td><span class="tag careful">CAREFUL</span></td></tr>
+              <tr data-mb="197.1" data-tag="keep"><td><input type="checkbox" disabled aria-label="Google Play Services is essential and locked"></td><td>Google Play Services</td><td class="pkg">com.google.android.gms</td><td class="size">197.1 MB</td><td><span class="tag keep">KEEP</span></td></tr>
+              <tr data-mb="84.2" data-tag="keep"><td><input type="checkbox" disabled aria-label="Settings is essential and locked"></td><td>Settings</td><td class="pkg">com.android.settings</td><td class="size">84.2 MB</td><td><span class="tag keep">KEEP</span></td></tr>
+            </tbody>
+          </table>
+          <div class="mock-foot">
+            <span class="selinfo" id="selInfo"><b>0 selected</b> · 0.0 MB</span>
+            <button class="mini-btn" id="btnSelectSafe" type="button">Select all Safe</button>
+            <button class="mini-btn" id="btnUnselect" type="button">Unselect All</button>
+            <button class="mini-btn primary" id="btnRemoveMock" type="button">Remove Selected</button>
+          </div>
+        </div>
+        <p class="mock-hint">Live preview — tick apps, try Select all Safe. MY APP and KEEP rows are locked, just like in the real app.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="wrap"><div class="rule"></div></div>
+
+  <section id="how">
+    <div class="wrap">
+      <h2>From unboxing to clean in three steps</h2>
+      <p class="section-lede">BloatOff talks to your phone with official ADB — the same mechanism Android Studio uses. No root, no custom firmware, no app to install on the phone.</p>
+      <div class="steps">
+        <div class="step">
+          <div class="n">1</div>
+          <h3>Connect</h3>
+          <p>USB cable, or Wi-Fi: BloatOff shows a QR code, you scan it from <em>Wireless debugging → Pair device with QR code</em>. No IP addresses or 6-digit codes to type.</p>
+        </div>
+        <div class="step">
+          <div class="n">2</div>
+          <h3>Scan &amp; protect</h3>
+          <p>Every pre-installed app gets a size and a tag. Right-click the apps you use daily and protect them forever as MY APP — they can never be removed after that.</p>
+        </div>
+        <div class="step">
+          <div class="n">3</div>
+          <h3>Remove &amp; restore</h3>
+          <p>Tick the waste and remove in bulk. Every app is backed up first, the log shows the phone's exact answer per app, and Restore brings anything back.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="wrap"><div class="rule"></div></div>
+
+  <section id="features">
+    <div class="wrap">
+      <h2>Built to be trusted with your phone</h2>
+      <p class="section-lede">Bloatware removal is powerful, so BloatOff is opinionated about safety at every layer — classification, selection, removal, and restore.</p>
+      <div class="feats">
+        <div class="feat"><h3>Every brand, one database</h3><p>5,425 packages from Universal Android Debloater plus curated lists for Samsung, Xiaomi, OPPO, Vivo, Motorola, Huawei, ASUS, Sony, TCL/ZTE/Nubia and more.</p></div>
+        <div class="feat"><h3>Hardware can never be touched</h3><p>Qualcomm/MediaTek/carrier services and a 146-package protected core list (SystemUI, Play Services, WebView, keyboard…) are hard-locked in the classifier — not even reachable by Select all Safe.</p></div>
+        <div class="feat"><h3>Disable first, uninstall as fallback</h3><p>Removal tries the fully reversible Disable first. If the phone refuses a persistent app, BloatOff automatically tries Uninstall keeping your data — and logs the phone's exact reason either way.</p></div>
+        <div class="feat"><h3>No terminal windows, no background leftovers</h3><p>Closing BloatOff stops its workers and the ADB server. Scans run silently — no console windows flashing at you.</p></div>
+        <div class="feat"><h3>Private by design</h3><p>Local SQLite on your PC only. No accounts, no telemetry, no cloud. Copy Log puts exactly what happened on your clipboard — and nowhere else.</p></div>
+        <div class="feat"><h3>Fast scans</h3><p>Three batched ADB calls read the whole phone. Rows stream in live while the scan runs, and Wi-Fi discovery keeps one persistent mDNS session instead of re-searching every second.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <div class="wrap"><div class="rule"></div></div>
+
+  <section id="safety">
+    <div class="wrap">
+      <h2>Safety tags — what they mean</h2>
+      <p class="section-lede">Four tags, one job each. When in doubt, protect the app — you can always unprotect it later.</p>
+      <table class="legend">
+        <tr><th style="width:16%">Tag</th><th>Meaning</th><th style="width:26%">Removable?</th></tr>
+        <tr><td><span class="tag safe">SAFE</span></td><td class="meaning">Known bloat from the UAD and brand databases. Safe to remove.</td><td>Yes — tick it</td></tr>
+        <tr><td><span class="tag careful">CAREFUL</span></td><td class="meaning">Probably bloat, but check first — removing it may affect a feature you use.</td><td>Yes — manual ticks only</td></tr>
+        <tr><td><span class="tag keep">KEEP</span></td><td class="meaning">Essential system service, do-not-remove list, hardware/carrier service, or installed by you.</td><td>Essentials locked; your own installs tickable manually</td></tr>
+        <tr><td><span class="tag myapp">MY APP</span></td><td class="meaning">You marked this as an app you use. Locked forever, skipped by every bulk action.</td><td>Never</td></tr>
+      </table>
+    </div>
+  </section>
+
+  <div class="wrap"><div class="rule"></div></div>
+
+  <section id="download">
+    <div class="wrap">
+      <h2>Download BloatOff</h2>
+      <p class="section-lede">Windows 10 (21H2+) or 11, 64-bit. The installer is per-user — no admin rights needed — and bundles ADB, so there's nothing else to install.</p>
+      <div class="dl-grid">
+        <div class="dl-main">
+          <h3>BloatOff-Setup.exe</h3>
+          <p>The full installer with Start-menu and optional desktop shortcuts, plus a proper uninstaller. Your scan history and restore backups stay in <code>%LOCALAPPDATA%\BloatOff</code> even if you reinstall.</p>
+          <a class="btn" href="https://github.com/jojin1709/BloatOff/releases/latest">Download the latest release</a>
+          <p class="dl-note">Builds are not code-signed yet, so SmartScreen may warn on first run. Download only from this page's GitHub Releases.</p>
+        </div>
+        <div class="dl-side">
+          <h3>Also available</h3>
+          <ul>
+            <li><strong>Portable zip</strong> — no install, run <code>BloatOff.exe</code> from any folder</li>
+            <li><strong>From source</strong> — Python 3.12 + PySide6, see the repository README</li>
+            <li><strong>Android 11+</strong> recommended for Wi-Fi QR pairing; USB works on older versions</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="wrap"><div class="rule"></div></div>
+
+  <section id="faq">
+    <div class="wrap">
+      <h2>Questions, answered straight</h2>
+      <div style="height:22px"></div>
+      <details>
+        <summary>Do I need root?</summary>
+        <div class="a"><p>No. Everything runs over ADB's shell user with the debugging permission you grant on the phone. Root would only add risk.</p></div>
+      </details>
+      <details>
+        <summary>Can I get removed apps back?</summary>
+        <div class="a"><p>Yes — every removal is recorded first, and <strong>Restore All Removed</strong> re-enables or reinstalls them. Keep your own backups of anything important, as with any uninstall tool.</p></div>
+      </details>
+      <details>
+        <summary>Why did an app say "couldn't remove"?</summary>
+        <div class="a"><p>The phone refused. Find My Mobile, Knox enrollment, and persistent Google services are protected by Android itself and reject disable/uninstall over ADB. The log quotes the phone's exact reason; those apps are small and safe to leave.</p></div>
+      </details>
+      <details>
+        <summary>Why are WhatsApp / Chrome / YouTube marked MY APP?</summary>
+        <div class="a"><p>Almost everyone uses them daily, so first scans auto-protect popular apps. Don't use one? Right-click it → Unprotect, or untick it in "Choose apps I use…".</p></div>
+      </details>
+      <details>
+        <summary>Is anything uploaded?</summary>
+        <div class="a"><p>No. No accounts, no telemetry, no cloud. Scan data, backups and your protected list live only in <code>%LOCALAPPDATA%\BloatOff</code> on your PC. Read the <a href="https://github.com/jojin1709/BloatOff/blob/main/PRIVACY.md">Privacy Policy</a>.</p></div>
+      </details>
+      <details>
+        <summary>Wi-Fi pairing isn't connecting — what do I check?</summary>
+        <div class="a"><p>Same Wi-Fi for phone and PC, phone screen on and unlocked, main Wireless debugging screen left open after pairing, and a brighter PC screen for the QR scan. Then press Detect / Refresh — BloatOff rediscovers paired phones by itself.</p></div>
+      </details>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div class="foot-brand">
+        <img src="assets/logo.png" alt="BloatOff logo">
+        <div>
+          <div style="font-weight:800; color:var(--text)">Bloat<span style="color:var(--amber)">Off</span></div>
+          <div>Remove phone bloat from your PC</div>
+        </div>
+      </div>
+      <nav>
+        <a href="https://github.com/jojin1709/BloatOff">GitHub</a>
+        <a href="https://github.com/jojin1709/BloatOff/blob/main/PRIVACY.md">Privacy</a>
+        <a href="https://github.com/jojin1709/BloatOff/blob/main/SECURITY.md">Security</a>
+        <a href="https://github.com/jojin1709/BloatOff/blob/main/TERMS.md">Terms</a>
+        <a href="https://github.com/jojin1709/BloatOff/releases/latest">Releases</a>
+      </nav>
+    </div>
+    <p class="credit">Developed by <b>JOJIN JOHN</b> · Free and open source · Provided "as is", without warranty — see Terms. Android and Google Play are trademarks of Google LLC; manufacturer names belong to their owners. Not affiliated with any of them.</p>
+  </div>
+</footer>
+
+<script>
+(function () {
+  var body = document.getElementById('mockBody');
+  var selInfo = document.getElementById('selInfo');
+  var freed = document.getElementById('freedLabel');
+
+  function fmtMB(mb) {
+    return mb >= 1024 ? (mb / 1024).toFixed(2) + ' GB' : mb.toFixed(1) + ' MB';
+  }
+  function refresh() {
+    var total = 0, n = 0;
+    body.querySelectorAll('tr').forEach(function (tr) {
+      var cb = tr.querySelector('input.tick');
+      var on = cb && cb.checked;
+      tr.classList.toggle('sel', !!on);
+      if (on) { n++; total += parseFloat(tr.getAttribute('data-mb')) || 0; }
+    });
+    selInfo.innerHTML = '<b>' + n + ' selected</b> · ' + fmtMB(total);
+  }
+  body.addEventListener('change', refresh);
+
+  document.getElementById('btnSelectSafe').addEventListener('click', function () {
+    body.querySelectorAll('tr[data-tag="safe"] input.tick').forEach(function (cb) { cb.checked = true; });
+    refresh();
+  });
+  document.getElementById('btnUnselect').addEventListener('click', function () {
+    body.querySelectorAll('input.tick').forEach(function (cb) { cb.checked = false; });
+    refresh();
+  });
+  document.getElementById('btnRemoveMock').addEventListener('click', function () {
+    var n = 0, total = 0;
+    body.querySelectorAll('tr').forEach(function (tr) {
+      var cb = tr.querySelector('input.tick');
+      if (cb && cb.checked) {
+        n++; total += parseFloat(tr.getAttribute('data-mb')) || 0;
+        tr.remove();
+      }
+    });
+    var left = body.querySelectorAll('tr').length;
+    freed.textContent = n ? ('Freed ' + fmtMB(total) + ' — nicely done') : '123 waste apps';
+    if (n) selInfo.innerHTML = '<b>Removed ' + n + '</b> · ' + left + ' apps shown — in the real app these stay listed as Removed, restorable anytime';
+    refresh();
+    if (n) selInfo.innerHTML = '<b>Removed ' + n + ' (' + fmtMB(total) + ')</b> · restore anytime in the real app';
+  });
+  refresh();
+})();
+</script>
+</body>
+</html>

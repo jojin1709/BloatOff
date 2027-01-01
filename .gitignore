@@ -5,8 +5,12 @@ last_wifi.json
 # Downloaded tools / build output
 platform-tools/
 dist/
+dist-installer/
 build/
 *.spec
+
+# Local design scratch notes (not part of the app)
+.interface-design/
 
 # Python cache
 __pycache__/

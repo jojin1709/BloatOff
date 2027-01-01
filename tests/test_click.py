@@ -9,13 +9,16 @@ from PySide6.QtCore import QPoint, Qt, QTimer
 from PySide6.QtTest import QTest
 from PySide6.QtWidgets import QApplication
 
+from test_ui_smoke import inject_results
 from ui import MainWindow
 
 
 def main():
     app = QApplication(sys.argv)
-    win = MainWindow(demo=True)
+    win = MainWindow()
     win.show()
+    app.processEvents()
+    inject_results(win)
     app.processEvents()
 
     def check():

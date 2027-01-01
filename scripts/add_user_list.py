@@ -5,7 +5,8 @@ import json
 import os
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-DST = os.path.join(HERE, "bloatdb", "user_list.json")
+ROOT = os.path.dirname(HERE)
+DST = os.path.join(ROOT, "bloatdb", "user_list.json")
 
 PACKAGES_TEXT = """
 android.autoinstalls.config.samsung

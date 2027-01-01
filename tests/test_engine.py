@@ -6,7 +6,6 @@ sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
 from adb_engine import AdbEngine
 from classifier import BloatDB, classify, default_db_dir
-from demo_data import DemoEngine
 from models import AppItem
 
 PM_LIST = """package:/system/app/Settings/Settings.apk=com.android.settings
@@ -77,22 +76,28 @@ class ClassifyTests(unittest.TestCase):
         self.assertEqual(app.category, "careful")
 
 
-class DemoTests(unittest.TestCase):
-    def test_demo_scan(self):
+class ClassifySampleTests(unittest.TestCase):
+    """A representative mixed package list classifies into all three tags."""
+
+    SAMPLE = [
+        ("com.xiaomi.gamecenter", True), ("com.miui.systemAdSolution", True),
+        ("com.android.settings", True), ("com.google.android.gms", True),
+        ("com.whatsapp", False), ("com.android.chrome", True),
+        ("com.xiaomi.smarthome", True), ("com.android.egg", True),
+    ]
+
+    def test_mixed_list_classifies(self):
         db = BloatDB(default_db_dir())
-        info, apps = DemoEngine().scan(db)
-        self.assertEqual(info["brand"], "Xiaomi")
+        apps = []
+        for pkg, system in self.SAMPLE:
+            a = AppItem(package=pkg, system=system, size_kb=100 * 1024)
+            classify(a, db, "xiaomi")
+            apps.append(a)
         self.assertTrue(any(a.category == "safe" for a in apps))
         self.assertTrue(any(a.category == "keep" for a in apps))
+        self.assertTrue(any(a.category == "careful" for a in apps))
         waste_kb = sum(a.size_kb for a in apps if a.category in ("safe", "careful"))
         self.assertGreater(waste_kb, 0)
-
-    def test_demo_apply(self):
-        db = BloatDB(default_db_dir())
-        _, apps = DemoEngine().scan(db)
-        target = next(a for a in apps if a.category == "safe")
-        self.assertTrue(DemoEngine().apply(target, "disable"))
-        self.assertEqual(target.status, "disabled")
 
 
 class WirelessTests(unittest.TestCase):
