@@ -120,5 +120,28 @@ class Store:
         self.conn.commit()
         return True
 
+    def scans(self, limit=30):
+        """Recent scan history rows (newest first) for the History viewer."""
+        rows = self.conn.execute(
+            "SELECT * FROM scans ORDER BY created DESC LIMIT ?", (int(limit),)
+        ).fetchall()
+        return [dict(r) for r in rows]
+
+    def get_setting(self, key, default=None):
+        try:
+            row = self.conn.execute(
+                "SELECT value FROM settings WHERE key=?", (key,)).fetchone()
+            return row["value"] if row else default
+        except Exception:  # noqa: BLE001
+            return default
+
+    def set_setting(self, key, value):
+        try:
+            self.conn.execute(
+                "INSERT OR REPLACE INTO settings(key, value) VALUES(?,?)", (key, str(value)))
+            self.conn.commit()
+        except Exception:  # noqa: BLE001
+            pass
+
     def close(self):
         self.conn.close()

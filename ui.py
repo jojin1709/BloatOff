@@ -13,6 +13,8 @@ from PySide6.QtWidgets import (
 from classifier import BloatDB, brand_key_from
 from storage import Store
 
+APP_VERSION = "1.2.0"  # keep in sync with packaging/BloatOff.iss MyAppVersion and git tag
+
 ACCENT = "#f59e0b"
 GREEN = "#38bdf8"  # SAFE tag now sky, not green (user: no green theme)
 AMBER = "#f59e0b"
@@ -56,6 +58,62 @@ QProgressBar::chunk { background:#f59e0b; border-radius:8px; }
 QPlainTextEdit { background:#000000; border:1px solid #262626; border-radius:10px; color:#fbbf24; }
 QToolTip { background:#f5f5f5; color:#000000; border:none; padding:6px 10px; }
 """
+
+
+def parse_version(tag):
+    """'v1.10.2' / '1.2' -> (1, 10, 2) tuple for comparison. Junk -> ()."""
+    parts = []
+    for chunk in str(tag).strip().lstrip("vV").split("."):
+        digits = ""
+        for ch in chunk:
+            if ch.isdigit():
+                digits += ch
+            elif digits:
+                break
+        parts.append(int(digits) if digits else 0)
+    return tuple(parts)
+
+
+def is_newer_version(latest_tag, current=APP_VERSION):
+    return parse_version(latest_tag) > parse_version(current)
+
+
+def results_to_csv(apps):
+    """Pure export builder: header + one row per app (also used for .txt)."""
+    import csv
+    import io
+    buf = io.StringIO()
+    w = csv.writer(buf)
+    w.writerow(["package", "label", "size_mb", "type", "tag", "status", "protected", "reason"])
+    for a in apps:
+        tag = "MY APP" if a.protected else a.category.upper()
+        kind = "System" if a.system else "User"
+        w.writerow([a.package, a.pretty_label(), f"{a.size_kb / 1024:.1f}", kind,
+                    tag, a.status, "yes" if a.protected else "no",
+                    (a.reason or "").replace("\n", " ")])
+    return buf.getvalue()
+
+
+class UpdateChecker(QThread):
+    """Ask GitHub for the latest BloatOff release tag (per-tag updater)."""
+    result = Signal(object)  # (tag, url) when newer, else None; ("error", msg) on failure
+
+    def run(self):
+        import json as _json
+        import urllib.request as _url
+        try:
+            req = _url.Request(
+                "https://api.github.com/repos/jojin1709/BloatOff/releases/latest",
+                headers={"Accept": "application/vnd.github+json", "User-Agent": "BloatOff-Updater"})
+            with _url.urlopen(req, timeout=8) as resp:
+                data = _json.loads(resp.read().decode("utf-8"))
+            tag = str(data.get("tag_name", ""))
+            if tag and is_newer_version(tag):
+                self.result.emit((tag, str(data.get("html_url", ""))))
+            else:
+                self.result.emit(None)
+        except Exception as e:  # noqa: BLE001
+            self.result.emit(("error", str(e)))
 
 
 def _asset_path(name):
@@ -256,8 +314,9 @@ class AppTableModel(QAbstractTableModel):
         f = super().flags(index)
         item = self.items[index.row()]
         # Checkable unless locked: protected ("I use this"), essential, or do-not-remove.
+        # Active apps = tick for removal; Disabled/Removed apps = tick to RESTORE just that app.
         # User-installed KEEP apps ARE checkable manually (never via Select-all-Safe).
-        if index.column() == 0 and not item.locked and item.status == "active":
+        if index.column() == 0 and not item.locked and item.status in ("active", "disabled", "removed"):
             f |= Qt.ItemIsUserCheckable
         return f
 
@@ -428,6 +487,138 @@ class ActionWorker(QThread):
             self.item_done.emit(item.package, success, msg)
             self.log.emit(f"{item.package}: {msg}")
         self.finished_all.emit(ok, fail)
+
+
+class SettingsDialog(QDialog):
+    """App preferences (persisted in the local settings table)."""
+
+    def __init__(self, win, parent=None):
+        super().__init__(parent)
+        self.win = win
+        self.setWindowTitle("BloatOff Settings")
+        self.setWindowIcon(_app_icon())
+        lay = QVBoxLayout(self)
+        lay.setContentsMargins(18, 16, 18, 16)
+        lay.setSpacing(12)
+        ver = QLabel(f"BloatOff v{APP_VERSION}")
+        ver.setStyleSheet("font-weight:700; color:#fbbf24;")
+        lay.addWidget(ver)
+        self.chk_confirm = QCheckBox("Ask for confirmation before removing apps")
+        self.chk_confirm.setChecked(win._opt_confirm)
+        self.chk_autoscan = QCheckBox("Auto-scan right after a phone connects")
+        self.chk_autoscan.setChecked(win._opt_autoscan)
+        self.chk_updates = QCheckBox("Check GitHub for a newer release on startup")
+        self.chk_updates.setChecked(win._opt_updates)
+        for c in (self.chk_confirm, self.chk_autoscan, self.chk_updates):
+            lay.addWidget(c)
+        btn_check = QPushButton("Check for updates now")
+        btn_check.clicked.connect(lambda: win._check_for_updates(force=True))
+        lay.addWidget(btn_check, 0, Qt.AlignLeft)
+        # --- Optional AI Smart Select (BYOK) ---
+        from ai_select import PROVIDERS as _PROVIDERS
+        ai_title = QLabel("AI Smart Select (optional — bring your own key)")
+        ai_title.setStyleSheet("font-weight:700; color:#fbbf24;")
+        lay.addWidget(ai_title)
+        ai_note = QLabel("Off by default. When enabled, Smart Select sends only the tickable app list "
+                         "(package, label, size, tag — never your protected apps or device IDs) plus your "
+                         "request text to the provider you choose, over HTTPS. Your key is stored only in "
+                         "this PC's BloatOff settings and sent only to that provider.")
+        ai_note.setWordWrap(True)
+        ai_note.setStyleSheet("color:#a3a3a3; font-size:13px;")
+        lay.addWidget(ai_note)
+        self.chk_ai = QCheckBox("Enable AI Smart Select")
+        self.chk_ai.setChecked(bool(win._ai_cfg.get("enabled")))
+        lay.addWidget(self.chk_ai)
+        form = QFormLayout()
+        self.ai_provider = QComboBox()
+        for key, preset in _PROVIDERS.items():
+            self.ai_provider.addItem(preset["label"], key)
+        _idx = self.ai_provider.findData(win._ai_cfg.get("provider", "openai"))
+        if _idx >= 0:
+            self.ai_provider.setCurrentIndex(_idx)
+        self.ai_base = QLineEdit(win._ai_cfg.get("base", ""))
+        self.ai_base.setPlaceholderText("Endpoint URL (auto-filled per provider)")
+        self.ai_model = QLineEdit(win._ai_cfg.get("model", ""))
+        self.ai_model.setPlaceholderText("Model name")
+        self.ai_key = QLineEdit(win._ai_cfg.get("key", ""))
+        self.ai_key.setEchoMode(QLineEdit.Password)
+        self.ai_key.setPlaceholderText("Your API key (not needed for local LLM servers)")
+        form.addRow(QLabel("Provider"), self.ai_provider)
+        form.addRow(QLabel("Endpoint"), self.ai_base)
+        form.addRow(QLabel("Model"), self.ai_model)
+        form.addRow(QLabel("API key"), self.ai_key)
+        lay.addLayout(form)
+
+        def _preset_changed(i):
+            preset = _PROVIDERS.get(self.ai_provider.itemData(i) or "openai", {})
+            if preset:
+                self.ai_base.setText(preset.get("base", ""))
+                self.ai_model.setText(preset.get("model", ""))
+        self.ai_provider.currentIndexChanged.connect(_preset_changed)
+        btns = QDialogButtonBox(QDialogButtonBox.Save | QDialogButtonBox.Cancel)
+        btns.accepted.connect(self._save)
+        btns.rejected.connect(self.reject)
+        lay.addLayout(btns)
+
+    def _save(self):
+        w = self.win
+        w._opt_confirm = self.chk_confirm.isChecked()
+        w._opt_autoscan = self.chk_autoscan.isChecked()
+        w._opt_updates = self.chk_updates.isChecked()
+        provider_key = self.ai_provider.currentData() or "openai"
+        w._ai_cfg = {
+            "enabled": self.chk_ai.isChecked(),
+            "provider": provider_key,
+            "key": self.ai_key.text().strip(),
+            "model": self.ai_model.text().strip(),
+            "base": self.ai_base.text().strip(),
+        }
+        try:
+            w.store.set_setting("confirm_remove", "1" if w._opt_confirm else "0")
+            w.store.set_setting("auto_scan", "1" if w._opt_autoscan else "0")
+            w.store.set_setting("check_updates", "1" if w._opt_updates else "0")
+            w.store.set_setting("ai_enabled", "1" if w._ai_cfg["enabled"] else "0")
+            w.store.set_setting("ai_provider", provider_key)
+            w.store.set_setting("ai_key", w._ai_cfg["key"])
+            w.store.set_setting("ai_model", w._ai_cfg["model"])
+            w.store.set_setting("ai_base", w._ai_cfg["base"])
+        except Exception:  # noqa: BLE001
+            pass
+        w.set_status("Settings saved.")
+        self.accept()
+
+
+class HistoryDialog(QDialog):
+    """Past scans (aggregate rows saved locally at every scan)."""
+
+    def __init__(self, scans, parent=None):
+        super().__init__(parent)
+        self.setWindowTitle("Scan history")
+        self.setWindowIcon(_app_icon())
+        self.resize(560, 420)
+        lay = QVBoxLayout(self)
+        lay.setContentsMargins(16, 14, 16, 14)
+        lay.setSpacing(10)
+        info = QLabel("Every scan BloatOff has run on this PC, newest first. "
+                      "Counts are from scan time (removed apps may overwrite later scans).")
+        info.setWordWrap(True)
+        info.setStyleSheet("color:#a3a3a3;")
+        lay.addWidget(info)
+        lst = QListWidget()
+        if not scans:
+            lst.addItem("No scans yet — connect a phone and scan once.")
+        for s in scans:
+            import datetime as _dt
+            when = _dt.datetime.fromtimestamp(s.get("created") or 0).strftime("%Y-%m-%d %H:%M")
+            device = " ".join(x for x in (s.get("brand") or "", s.get("model") or "") if x) or "Phone"
+            lst.addItem(f"{when}   ·   {device} (Android {s.get('android') or '?'})   ·   "
+                        f"{s.get('total_apps', 0)} apps   ·   {s.get('waste_apps', 0)} waste "
+                        f"({fmt_mb(s.get('waste_kb') or 0)})")
+        lay.addWidget(lst, 1)
+        btns = QDialogButtonBox(QDialogButtonBox.Close)
+        btns.rejected.connect(self.reject)
+        btns.accepted.connect(self.accept)
+        lay.addLayout(btns)
 
 
 class ProtectedDialog(QDialog):
@@ -937,6 +1128,19 @@ class MainWindow(QMainWindow):
         self.setStyleSheet(QSS)
         self.db = BloatDB(os.path.join(os.path.dirname(os.path.abspath(__file__)), "bloatdb"))
         self.store = Store()
+        self._opt_confirm = self.store.get_setting("confirm_remove", "1") != "0"
+        self._opt_autoscan = self.store.get_setting("auto_scan", "1") != "0"
+        self._opt_updates = self.store.get_setting("check_updates", "1") != "0"
+        self._update_checker = None
+        # Optional AI Smart Select (BYOK): off unless the user enables it.
+        self._ai_cfg = {
+            "enabled": self.store.get_setting("ai_enabled", "0") == "1",
+            "provider": self.store.get_setting("ai_provider", "openai") or "openai",
+            "key": self.store.get_setting("ai_key", "") or "",
+            "model": self.store.get_setting("ai_model", "") or "",
+            "base": self.store.get_setting("ai_base", "") or "",
+        }
+        self._ai_consent = False  # per-session: shown once before first AI request
         self.engine = None
         self.device = None
         self.scan_id = 0
@@ -947,6 +1151,8 @@ class MainWindow(QMainWindow):
         self.action_worker = None
         self._build_ui()
         self._connect_model_signals()
+        if self._opt_updates:
+            self._check_for_updates()
 
     def real_engine(self):
         from adb_engine import AdbEngine
@@ -1014,9 +1220,13 @@ class MainWindow(QMainWindow):
         self.lbl_model = QLabel("—")
         self.lbl_android = QLabel("—")
         self.lbl_storage = QLabel("—")
+        self.device_combo = QComboBox()
+        self.device_combo.setToolTip("Connected devices found by ADB. 'Auto' picks Wi-Fi/real phones first; "
+                                      "choose a serial to always use that specific device.")
+        self.device_combo.addItem("Auto — pick for me", "")
         for name, widget in (("Phone", self.lbl_device), ("Brand", self.lbl_brand),
                              ("Model", self.lbl_model), ("Android", self.lbl_android),
-                             ("Storage", self.lbl_storage)):
+                             ("Storage", self.lbl_storage), ("Device", self.device_combo)):
             cl.addRow(QLabel(name), widget)
         lay.addWidget(card)
         self.storage_bar = QProgressBar()
@@ -1067,6 +1277,14 @@ class MainWindow(QMainWindow):
         help_text.setStyleSheet("color:#a3a3a3;")
         lay.addWidget(help_text)
         row2 = QHBoxLayout()
+        self.btn_history = QPushButton("History…")
+        self.btn_history.setToolTip("Past scans saved on this PC")
+        self.btn_history.clicked.connect(self.show_history)
+        self.btn_settings = QPushButton("Settings…")
+        self.btn_settings.setToolTip("Preferences + check for updates")
+        self.btn_settings.clicked.connect(lambda: SettingsDialog(self, self).exec())
+        row2.addWidget(self.btn_history)
+        row2.addWidget(self.btn_settings)
         row2.addStretch(1)
         credit = QLabel("Developed by JOJIN JOHN")
         credit.setStyleSheet("color:#f59e0b; font-weight:700; font-size:14px;")
@@ -1199,6 +1417,24 @@ class MainWindow(QMainWindow):
         use_row.addStretch(1)
         lay.addLayout(use_row)
 
+        smart_row = QHBoxLayout()
+        smart_label = QLabel("Smart Select:")
+        smart_label.setStyleSheet("color:#a3a3a3; font-weight:700;")
+        smart_row.addWidget(smart_label)
+        self.smart_box = QLineEdit()
+        self.smart_box.setPlaceholderText(
+            'Describe what to remove — e.g. "games over 50 MB", "samsung ads junk except clock", "all safe bloat"')
+        self.smart_box.setToolTip("Plain-English requests: categories (games, social, ads…), brands "
+                                   "(samsung, xiaomi…), sizes (over 100 MB), exclusions (except/keep …). "
+                                   "Only tickable SAFE/CAREFUL apps are ever selected — protected apps stay locked.")
+        self.smart_box.returnPressed.connect(self.smart_select)
+        smart_row.addWidget(self.smart_box, 1)
+        self.btn_smart = QPushButton("Smart Select")
+        self.btn_smart.setToolTip("Ticks every matching removable app. You review before pressing Remove Selected.")
+        self.btn_smart.clicked.connect(self.smart_select)
+        smart_row.addWidget(self.btn_smart)
+        lay.addLayout(smart_row)
+
         split = QSplitter(Qt.Horizontal)
         self.table = QTableView()
         self.table.setModel(self.proxy)
@@ -1216,6 +1452,7 @@ class MainWindow(QMainWindow):
         for col, width in ((0, 40), (1, 210), (3, 95), (4, 78), (5, 102), (6, 92)):
             self.table.setColumnWidth(col, width)
         hdr.setSortIndicator(3, Qt.DescendingOrder)  # Size column, not checkbox column
+        hdr.setToolTip("Size = APK file size only. App data/cache is not counted, so space freed after removal can differ.")
         self.table.setItemDelegateForColumn(0, CheckDelegate(self.table))
         self.table.selectionModel().selectionChanged.connect(self._on_select)
         self.table.clicked.connect(self._on_table_clicked)
@@ -1252,6 +1489,10 @@ class MainWindow(QMainWindow):
         self.btn_unselect_all.setToolTip("Untick every selected app — nothing will be removed")
         self.btn_unselect_all.clicked.connect(self.model.clear_selection)
         bottom.addWidget(self.btn_unselect_all)
+        self.btn_export = QPushButton("Export…")
+        self.btn_export.setToolTip("Save the full results list as CSV or Text (package, tag, size, status, reason)")
+        self.btn_export.clicked.connect(self.export_results)
+        bottom.addWidget(self.btn_export)
         bottom.addStretch(1)
         self.btn_restore = QPushButton("Restore All Removed")
         self.btn_restore.clicked.connect(self.restore_all)
@@ -1295,6 +1536,10 @@ class MainWindow(QMainWindow):
     def _detect_and_scan(self):
         """Auto-flow after Wi-Fi connect: detect phone, then go straight to scanning."""
         self.detect_phone()
+        if not self._opt_autoscan:
+            if self.btn_scan.isEnabled():
+                self.set_status("Connected — press Scan My Phone when you're ready.")
+            return
         if self.btn_scan.isEnabled():
             # Brief pause so the connected animation + device details are visible, then auto-scan.
             self.set_status("Connected! Starting scan…")
@@ -1307,6 +1552,7 @@ class MainWindow(QMainWindow):
         try:
             if self.engine is None:
                 self.engine = self.real_engine()
+                self._populate_device_combo()
                 try:
                     self.engine.require_device()
                 except Exception:
@@ -1317,6 +1563,7 @@ class MainWindow(QMainWindow):
                         on_log=lambda m: self.lbl_warn.setText(str(m)))
                     if not ok:
                         raise
+                    self._populate_device_combo()
                     self.engine.require_device()
             info = self.engine.device_info()
         except Exception as e:  # noqa: BLE001
@@ -1393,7 +1640,7 @@ class MainWindow(QMainWindow):
     def _set_results_busy(self, busy):
         for b in (getattr(self, "btn_rescan", None), getattr(self, "btn_remove", None),
                   getattr(self, "btn_restore", None), getattr(self, "btn_select_safe", None),
-                  getattr(self, "btn_unselect_all", None)):
+                  getattr(self, "btn_unselect_all", None), getattr(self, "btn_export", None)):
             if b is not None:
                 b.setEnabled(not busy)
 
@@ -1523,6 +1770,148 @@ class MainWindow(QMainWindow):
         tick.triggered.connect(lambda _=False, i=idx: self._on_table_clicked(i))
         menu.exec(self.table.viewport().mapToGlobal(pos))
 
+    def smart_select(self):
+        """Plain-English request -> ticked matches (see intent_select.py).
+        Locked/protected apps are never ticked; the user reviews before removing."""
+        text = self.smart_box.text().strip()
+        if not text:
+            self.set_status("Type what you want removed first — e.g. 'games over 50 MB'.")
+            self.smart_box.setFocus()
+            return
+        from intent_select import parse_intent, select_by_intent
+        matched, summary = select_by_intent(self.apps, text)
+        source_note = "Smart Select"
+        # Optional BYOK tier: if the user enabled an AI provider, let it re-pick
+        # fuzzily — but the exact same safety rules validate its answer.
+        if self._ai_cfg.get("enabled"):
+            ai_note = self._smart_select_ai(text)
+            if ai_note is not None:
+                ai_matched, ai_note_text = ai_note
+                matched = ai_matched
+                source_note = ai_note_text
+        for a in matched:
+            self.model.checked.add(a.package)
+        if matched:
+            self.model.dataChanged.emit(self.model.index(0, 0),
+                                        self.model.index(max(len(self.model.items) - 1, 0), 0))
+        self._update_selected_label()
+        skipped = summary["skipped_protected"]
+        extra = f" ({skipped} matching apps skipped — protected/locked)" if skipped else ""
+        self.set_status(f"{source_note}: ticked {len(matched)} apps matching '{text}'{extra}. "
+                        "Review the ticks, then press Remove Selected.")
+
+    def _smart_select_ai(self, text):
+        """Returns (picks, note) or None to keep deterministic results."""
+        from ai_select import PROVIDERS, AiError, ai_select, build_candidates
+        cfg = self._ai_cfg
+        preset = PROVIDERS.get(cfg.get("provider", "openai"), PROVIDERS["openai"])
+        candidates = build_candidates(self.apps)
+        if not candidates:
+            return None
+        endpoint = cfg.get("base") or preset["base"] or "(not set)"
+        if not self._ai_consent:
+            answer = QMessageBox.question(
+                self, "Send this to your AI provider?",
+                f"AI Smart Select is ON ({preset['label']}).\n\n"
+                f"It will send to {endpoint}:\n"
+                f"• Your request: \"{text}\"\n"
+                f"• {len(candidates)} tickable apps (package, label, size, tag)\n\n"
+                f"Protected/locked apps are NEVER sent. Nothing else leaves this PC.\n"
+                f"Continue?",
+                QMessageBox.Yes | QMessageBox.No, QMessageBox.Yes)
+            if answer != QMessageBox.Yes:
+                return None
+            self._ai_consent = True
+        try:
+            picks, _info = ai_select(self.apps, text, cfg)
+        except AiError as e:
+            self.set_status(f"AI Smart Select failed ({e}). Used built-in matching instead.")
+            return None
+        except Exception as e:  # noqa: BLE001
+            self.set_status(f"AI Smart Select failed ({e}). Used built-in matching instead.")
+            return None
+        # Re-apply the user's own exclusions + safety rules to the AI answer.
+        from intent_select import parse_intent
+        exclude = parse_intent(text)["exclude"]
+        picks = [a for a in picks
+                 if a.status == "active" and not a.locked and a.category in ("safe", "careful")
+                 and not any(tok and tok in f"{a.package} {a.pretty_label()} {a.reason or ''}".lower()
+                             for tok in exclude)]
+        return picks, f"AI Smart Select ({preset['label']})"
+
+    def export_results(self):
+        if not self.apps:
+            QMessageBox.information(self, "Nothing to export", "Run a scan first.")
+            return
+        path, _sel = QFileDialog.getSaveFileName(
+            self, "Export scan results", "bloat-off-results.csv",
+            "CSV spreadsheet (*.csv);;Text list (*.txt)")
+        if not path:
+            return
+        try:
+            if path.lower().endswith(".txt"):
+                lines = []
+                for a in self.apps:
+                    tag = "MY APP" if a.protected else a.category.upper()
+                    lines.append(f"{a.package} [{tag}] {a.size_kb / 1024:.1f} MB {a.pretty_label()}")
+                content = "\n".join(lines) + "\n"
+            else:
+                content = results_to_csv(self.apps)
+            with open(path, "w", encoding="utf-8", newline="") as fh:
+                fh.write(content)
+            self.set_status(f"Exported {len(self.apps)} apps to {path}")
+        except OSError as e:
+            self.set_status(f"Export failed: {e}")
+
+    def show_history(self):
+        try:
+            scans = self.store.scans(limit=50)
+        except Exception:  # noqa: BLE001
+            scans = []
+        HistoryDialog(scans, self).exec()
+
+    def _check_for_updates(self, force=False):
+        if self._update_checker is not None and self._update_checker.isRunning():
+            return
+        self._update_checker = UpdateChecker(self)
+        self._update_checker.result.connect(
+            lambda r: self._on_update_result(r, force))
+        self._update_checker.start()
+        if force:
+            self.set_status("Checking GitHub for the latest BloatOff release…")
+
+    def _on_update_result(self, result, force=False):
+        if isinstance(result, tuple) and result and result[0] == "error":
+            if force:
+                self.set_status(f"Update check failed ({result[1]}). Releases: github.com/jojin1709/BloatOff/releases")
+            return
+        if result is None:
+            if force:
+                self.set_status(f"You're up to date — BloatOff v{APP_VERSION} is the latest release.")
+            return
+        tag, url = result
+        self.set_status(f"Update available: BloatOff {tag} is out — download: {url or 'github.com/jojin1709/BloatOff/releases'}")
+
+    def _populate_device_combo(self):
+        """Fill the device picker from adb; keep the user's pick if still attached."""
+        try:
+            devs = self.engine.devices() if self.engine is not None else []
+        except Exception:  # noqa: BLE001
+            devs = []
+        previous = self.device_combo.currentData() if hasattr(self, "device_combo") else ""
+        self.device_combo.clear()
+        self.device_combo.addItem("Auto — pick for me", "")
+        for d in devs:
+            self.device_combo.addItem(d, d)
+        from adb_engine import AdbEngine as _E
+        auto = _E.choose_device(devs) if devs else ""
+        target = previous if (previous and previous in devs) else auto
+        idx = self.device_combo.findData(target)
+        if idx >= 0:
+            self.device_combo.setCurrentIndex(idx)
+        if target and target in devs and self.engine is not None:
+            self.engine.serial = target
+
     def choose_used_apps(self):
         if not self.apps:
             QMessageBox.information(self, "No apps yet", "Run a scan first, then choose your apps.")
@@ -1623,8 +2012,8 @@ class MainWindow(QMainWindow):
             return
         src = self.proxy.mapToSource(proxy_idx)
         item = self.model.items[src.row()]
-        if item.locked or item.status != "active":
-            return  # protected / essential / do-not-remove: ticking does nothing
+        if item.locked or item.status == "blocked":
+            return  # protected / essential / do-not-remove / can't-remove: ticking does nothing
         if item.package in self.model.checked:
             self.model.checked.discard(item.package)
         else:
@@ -1660,7 +2049,7 @@ class MainWindow(QMainWindow):
         self.detail.setText(
             f"<b>{item.pretty_label()}</b><br>"
             f"<font color='#a3a3a3'>{item.package}</font><br><br>"
-            f"Size: <b>{size_txt}</b><br>"
+            f"Size: <b>{size_txt}</b> (APK only — data/cache excluded)<br>"
             f"Type: {kind_txt}<br>"
             f"Tag: {tag_html}{lock_txt}<br>"
             f"Status: {item.status}<br>"
@@ -1720,13 +2109,23 @@ class MainWindow(QMainWindow):
         self.model.dataChanged.connect(lambda *_: self._update_selected_label())
 
     def confirm_remove(self):
-        # Belt and braces: protected/locked apps can never be removed, even if
+        # Belt and braces: protected/locked apps can never be processed, even if
         # somehow ticked (old state, bugs). They are filtered out here too.
-        sel = [a for a in self.model.checked_items() if a.status == "active" and not a.locked]
+        # Ticked Disabled/Removed apps are RESTORED (per-app restore);
+        # ticked Active apps are removed with the chosen action.
+        sel = [a for a in self.model.checked_items()
+               if a.status in ("active", "disabled", "removed") and not a.locked]
         if not sel:
             QMessageBox.information(self, "Nothing selected", "Tick at least one app first.")
             return
-        user_apps = [a for a in sel if a.category == "keep"]
+        remove_sel = [a for a in sel if a.status == "active"]
+        restore_sel = [a for a in sel if a.status in ("disabled", "removed")]
+        self.restoring_packages = {a.package for a in restore_sel}
+        if not self._opt_confirm:
+            self._run_actions([(a, "restore") for a in restore_sel] +
+                              [(a, "disable") for a in remove_sel])
+            return
+        user_apps = [a for a in remove_sel if a.category == "keep"]
         extra = ""
         if user_apps:
             extra = ("<br><br><b>Note:</b> " + ", ".join(a.pretty_label() for a in user_apps[:5]) +
@@ -1736,12 +2135,20 @@ class MainWindow(QMainWindow):
         dlg.setWindowTitle("Confirm removal")
         dlg.setWindowIcon(_app_icon())
         lay = QVBoxLayout(dlg)
-        total = sum(a.size_kb for a in sel)
-        txt = "<b>These apps will be processed:</b><br>" + "<br>".join(
-            f"• {a.pretty_label()} — {fmt_mb(a.size_kb)}" for a in sel[:30])
-        if len(sel) > 30:
-            txt += f"<br>… and {len(sel) - 30} more"
-        lay.addWidget(QLabel(txt + f"<br><br>Total space: <b>{fmt_mb(total)}</b>{extra}<br>"
+        total = sum(a.size_kb for a in remove_sel)
+        txt = ""
+        if remove_sel:
+            txt += "<b>These apps will be removed:</b><br>" + "<br>".join(
+                f"• {a.pretty_label()} — {fmt_mb(a.size_kb)}" for a in remove_sel[:30])
+            if len(remove_sel) > 30:
+                txt += f"<br>… and {len(remove_sel) - 30} more"
+            txt += f"<br><br>Total space: <b>{fmt_mb(total)}</b>{extra}"
+        if restore_sel:
+            txt += ("<br><br>" if remove_sel else "") + "<b>These apps will be restored:</b><br>" + "<br>".join(
+                f"• {a.pretty_label()} — {fmt_mb(a.size_kb)}" for a in restore_sel[:30])
+            if len(restore_sel) > 30:
+                txt += f"<br>… and {len(restore_sel) - 30} more"
+        lay.addWidget(QLabel(txt + "<br><br>"
                                    "A backup list is saved first — Restore brings them all back.<br>"
                                    "<font color='#a3a3a3'>If your phone refuses to Disable an app, "
                                    "BloatOff automatically tries Uninstall instead (app data kept, "
@@ -1756,9 +2163,11 @@ class MainWindow(QMainWindow):
         btns.rejected.connect(dlg.reject)
         lay.addWidget(btns)
         if dlg.exec() != QDialog.Accepted:
+            self.restoring_packages = set()
             return
         action = "uninstall" if rb_uninstall.isChecked() else "disable"
-        self._run_actions([(a, action) for a in sel])
+        self._run_actions([(a, "restore") for a in restore_sel] +
+                          [(a, action) for a in remove_sel])
 
     def restore_all(self):
         try:
@@ -1788,10 +2197,15 @@ class MainWindow(QMainWindow):
         self._cancel_and_wait_workers()  # a scan/remove/restore never overlaps another
         self._job_started()
         self._show_page(self.scan_page)
-        restoring = bool(actions) and actions[0][1] == "restore"
-        self.scan_banner.setText(("Restoring your apps… keep the phone connected." if restoring
-                                  else "Removing apps… keep the phone connected."))
-        self.scan_step.setText("Restoring…" if restoring else "Removing…")
+        kinds = {a for _i, a in actions}
+        if kinds == {"restore"}:
+            banner, step = "Restoring your apps… keep the phone connected.", "Restoring…"
+        elif "restore" in kinds:
+            banner, step = "Working on your apps… keep the phone connected.", "Working…"
+        else:
+            banner, step = "Removing apps… keep the phone connected.", "Removing…"
+        self.scan_banner.setText(banner)
+        self.scan_step.setText(step)
         self.scan_count.setText(f"{len(actions)} apps")
         self.scan_log.clear()
         self.freed_kb = 0
@@ -1806,11 +2220,13 @@ class MainWindow(QMainWindow):
 
     def _on_item_done(self, package, success, msg):
         item = next((a for a in self.apps if a.package == package), None)
+        is_restore = bool(getattr(self, "restoring_packages", None)) and package in self.restoring_packages
         if success:
             if item:
-                self.freed_kb += item.size_kb
+                if not is_restore:
+                    self.freed_kb += item.size_kb  # restores don't "free" space
                 self.model.update_status(package, item.status)
-            if getattr(self, "restoring_packages", None) and package in self.restoring_packages:
+            if is_restore:
                 self._restored_ok.add(package)
         elif item and not (getattr(self, "restoring_packages", None)
                            and package in self.restoring_packages):
@@ -1840,22 +2256,29 @@ class MainWindow(QMainWindow):
     def _on_actions_done(self, ok, fail):
         # STOP here on the log page — do NOT auto-jump away. The user reads or
         # copies the log first, then presses "Back to Results" themselves.
+        restored_ok = len(getattr(self, "_restored_ok", set()))
+        removed_ok = max(ok - restored_ok, 0)
         if getattr(self, "restoring_packages", None):
             try:  # only apps the phone actually restored stop showing as pending
                 self.store.mark_restored(list(getattr(self, "_restored_ok", set())))
             except Exception:  # noqa: BLE001
                 pass
             self.restoring_packages = set()
-            summary = f"Restored {ok} apps." + (f" ({fail} couldn't be restored — see log above.)" if fail else "")
-            self.set_status(summary)
-            self._job_finished_on_page(f"Done ✓ — {ok} restored" + (f", {fail} failed" if fail else ""))
-            self._refresh_hero()
-        else:
-            summary = f"Done: {ok} removed, {fail} failed. Freed {fmt_mb(self.freed_kb)}."
-            self.set_status(summary)
-            self._job_finished_on_page(
-                f"Done ✓ — {ok} removed, {fail} failed · freed {fmt_mb(self.freed_kb)}")
-            self._refresh_hero()
+        parts = []
+        if removed_ok:
+            parts.append(f"{removed_ok} removed")
+        if restored_ok:
+            parts.append(f"{restored_ok} restored")
+        if fail:
+            parts.append(f"{fail} failed")
+        headline = "Done ✓ — " + (", ".join(parts) if parts else "nothing changed")
+        if removed_ok:
+            headline += f" · freed {fmt_mb(self.freed_kb)}"
+        summary = f"Done: {removed_ok} removed, {restored_ok} restored, {fail} failed. Freed {fmt_mb(self.freed_kb)}."
+        self.set_status(summary)
+        self._job_finished_on_page(headline)
+        self._refresh_hero()
+        if removed_ok:
             self._animate_freed(getattr(self, "freed_kb", 0))
         self._set_results_busy(False)
         self._update_restore_btn()

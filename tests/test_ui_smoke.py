@@ -34,10 +34,12 @@ SAMPLE = [
 def inject_results(win):
     """Feed classified sample apps straight into the results page (no phone)."""
     apps = []
+    win.model.clear()
     for pkg, system, kb in SAMPLE:
         a = AppItem(package=pkg, system=system, size_kb=kb)
         classify(a, win.db, "generic")
         apps.append(a)
+        win.model.add_item(a)  # same objects the streaming scan would add
     info = {"brand": "Samsung", "model": "SM-T220", "android": "14", "sdk": "34",
             "storage_total_kb": 23146480, "storage_used_kb": 17229288,
             "storage_free_kb": 5917092, "storage_pct": 75}

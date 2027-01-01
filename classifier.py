@@ -209,6 +209,24 @@ class BloatDB:
         return None
 
 
+_LABEL_SKIP_PREFIXES = ("user-listed", "pre-installed", "essential", "installed by",
+                        "core ", "hardware", "on the ", "xiaomi security", "known bloat")
+
+
+def _label_from_reason(app: AppItem):
+    """Derive a human app name from a short database reason when we have no
+    real label: 'Samsung DeX Home (launcher)' -> 'Samsung DeX Home'.
+    Generic/meta reasons are skipped (the camelCase fallback stays better)."""
+    if app.label:
+        return
+    reason = (app.reason or "").strip()
+    if not reason or reason.lower().startswith(_LABEL_SKIP_PREFIXES):
+        return
+    head = reason.split(" (")[0].split(" —")[0].split(" - ")[0].strip().rstrip(".")
+    if 3 <= len(head) <= 42 and " " in head:
+        app.label = head
+
+
 def classify(app: AppItem, db: BloatDB, brand_key: str) -> AppItem:
     pkg = app.package.lower()
 
@@ -250,6 +268,7 @@ def classify(app: AppItem, db: BloatDB, brand_key: str) -> AppItem:
         app.category, app.reason = hit
         if app.category == "keep":
             app.lock_reason = "On the do-not-remove list — can never be removed."
+        _label_from_reason(app)
         return app
 
     if app.package in ESSENTIAL_EXACT or pkg.startswith(ESSENTIAL_PREFIXES):

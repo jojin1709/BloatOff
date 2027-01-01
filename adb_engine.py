@@ -817,6 +817,9 @@ class AdbEngine:
                 "Or Wi-Fi: tap 'Connect via Wi-Fi' and enter the IP/port shown on your phone "
                 "(Developer Options → Wireless debugging)."
             )
+        # Device picker: respect a serial the user chose in the UI when it's attached.
+        if self.serial and self.serial in devs:
+            return self.serial
         self.serial = self.choose_device(devs)
         return self.serial
 
@@ -904,12 +907,15 @@ class AdbEngine:
                 return mm.group(1).strip() if mm else ""
 
             flags = grab(r"flags=\[([^\]]*)\]")
+            # Older Android dumpsys includes application-label; newer does not.
+            label = grab(r"application-label(?:Ref)?='([^']+)'") or grab(r"application-label=(\S+)")
             out[pkg] = {
                 "code_path": grab(r"codePath=(\S+)"),
                 "installer": grab(r"installerPackageName=(\S+)"),
                 "first": grab(r"firstInstallTime=(\S+)"),
                 "last": grab(r"lastUpdateTime=(\S+)"),
                 "system": "SYSTEM" in flags,
+                "label": label,
             }
         return out
 
@@ -945,6 +951,7 @@ class AdbEngine:
             d = details.get(pkg, {})
             app = AppItem(
                 package=pkg,
+                label=d.get("label", ""),
                 path=path or d.get("code_path", ""),
                 size_kb=sizes.get(path, 0),
                 system=d.get("system", path.startswith(("/system", "/product", "/vendor", "/apex", "/system_ext"))),

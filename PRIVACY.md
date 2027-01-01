@@ -26,6 +26,25 @@ BloatOff keeps the following **only on your computer**, in
 Logs shown in the app exist only in memory unless you explicitly copy or
 save them yourself.
 
+## Optional AI Smart Select (BYOK) — only if you enable it
+
+Off by default. If you enable it in Settings and supply your **own** API
+key (Bring Your Own Key) or a local endpoint (Ollama/LM Studio/llama.cpp),
+then — only when you press Smart Select and confirm the prompt — BloatOff
+sends the following to **your chosen provider only**:
+
+- Your request text, and
+- The list of *tickable* apps (package name, label, size, tag) — active
+  SAFE/CAREFUL apps that are not locked
+
+Protected/"MY APP" apps, locked essentials, device model/serials, and
+your other files are **never** sent. The provider sees whatever its own
+privacy policy governs for your account/key — choose accordingly (a
+local LLM endpoint sends nothing off your network). Your key is stored
+only in this PC's BloatOff settings database and transmitted only to
+your chosen endpoint over HTTPS. Disable the feature in Settings and/or
+delete the settings row to stop all AI calls immediately.
+
 ## What never happens
 
 - No accounts, no sign-up, no ads

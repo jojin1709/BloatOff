@@ -3,7 +3,7 @@
 ; backups and downloaded ADB under %LOCALAPPDATA%\BloatOff.
 
 #define MyAppName "BloatOff"
-#define MyAppVersion "1.0.0"
+#define MyAppVersion "1.2.0"
 #define MyAppPublisher "JOJIN JOHN"
 #define MyAppExeName "BloatOff.exe"
 
@@ -46,3 +46,19 @@ Name: "{autodesktop}\{#MyAppName}"; Filename: "{app}\{#MyAppExeName}"; Tasks: de
 
 [Run]
 Filename: "{app}\{#MyAppExeName}"; Description: "{cm:LaunchProgram,{#MyAppName}}"; Flags: nowait postinstall skipifsilent
+
+[Code]
+procedure CurUninstallStepChanged(CurUninstallStep: TUninstallStep);
+var
+  AdbPath: String;
+  ResultCode: Integer;
+begin
+  if CurUninstallStep = usUninstall then
+  begin
+    { BloatOff's bundled ADB server locks adb.exe — stop it first so
+      uninstall can always delete every file cleanly. }
+    AdbPath := ExpandConstant('{app}\platform-tools\adb.exe');
+    if FileExists(AdbPath) then
+      Exec(AdbPath, 'kill-server', '', SW_HIDE, ewWaitUntilTerminated, ResultCode);
+  end;
+end;

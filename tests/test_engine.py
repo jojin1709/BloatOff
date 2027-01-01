@@ -467,5 +467,136 @@ class ActionFallbackTests(unittest.TestCase):
         self.assertEqual(eng.last_action_effective, "disable")
 
 
+class IntentSelectTests(unittest.TestCase):
+    def _apps(self):
+        from classifier import classify as _c
+        db = BloatDB(default_db_dir())
+        rows = [
+            ("com.samsung.android.gameoptimizer", True, 150 * 1024),   # game, large
+            ("com.ketchapp.knifehit", False, 127 * 1024),              # user game (KEEP cat)
+            ("com.xiaomi.gamecenter", True, 45 * 1024),                # game, small
+            ("com.whatsapp", False, 180 * 1024),                       # social, user
+            ("com.miui.analytics", True, 5 * 1024),                    # ads/analytics
+            ("com.samsung.android.fmm", True, 19 * 1024),              # safe system
+            ("com.android.settings", True, 84 * 1024),                 # essential KEEP
+        ]
+        apps = []
+        for pkg, system, kb in rows:
+            a = AppItem(package=pkg, system=system, size_kb=kb)
+            _c(a, db, "generic")
+            apps.append(a)
+        return apps
+
+    def test_games_over_size(self):
+        from intent_select import select_by_intent
+        apps = self._apps()
+        sel, summary = select_by_intent(apps, "games over 100 MB")
+        pkgs = {a.package for a in sel}
+        self.assertIn("com.samsung.android.gameoptimizer", pkgs)
+        self.assertNotIn("com.xiaomi.gamecenter", pkgs)  # too small
+        # user-install KEEP-category game is never auto-picked (skipped count may vary)
+        self.assertNotIn("com.ketchapp.knifehit", pkgs)
+
+    def test_exclusion_and_protected_never_picked(self):
+        from intent_select import select_by_intent
+        apps = self._apps()
+        apps[3].protected = True  # whatsapp protected
+        sel, summary = select_by_intent(apps, "social games and ads junk except analytics")
+        pkgs = {a.package for a in sel}
+        self.assertNotIn("com.whatsapp", pkgs)
+        self.assertNotIn("com.miui.analytics", pkgs)
+        self.assertNotIn("com.android.settings", pkgs)
+
+    def test_all_safe_bloat(self):
+        from intent_select import select_by_intent
+        sel, _s = select_by_intent(self._apps(), "remove all safe bloat")
+        self.assertTrue(sel)
+        self.assertTrue(all(a.category == "safe" and not a.locked for a in sel))
+
+
+class VersionAndExportTests(unittest.TestCase):
+    def test_parse_version_and_newer(self):
+        from ui import is_newer_version, parse_version
+        self.assertEqual(parse_version("v1.10.2"), (1, 10, 2))
+        self.assertEqual(parse_version("1.2"), (1, 2))
+        self.assertTrue(is_newer_version("v1.3.0", "1.2.0"))
+        self.assertTrue(is_newer_version("v1.2.1", "1.2.0"))
+        self.assertFalse(is_newer_version("v1.2.0", "1.2.0"))
+        self.assertFalse(is_newer_version("v1.1.9", "1.2.0"))
+
+    def test_results_csv(self):
+        from ui import results_to_csv
+        a = AppItem(package="com.example.game", label="Game", size_kb=1024 * 100,
+                    system=True, category="safe", reason="A game")
+        text = results_to_csv([a])
+        self.assertIn("package,label,size_mb", text)
+        self.assertIn("com.example.game", text)
+        self.assertIn("SAFE", text)
+
+    def test_settings_and_scans_storage(self):
+        import tempfile
+        from storage import Store
+        with tempfile.TemporaryDirectory() as td:
+            st = Store(os.path.join(td, "t.db"))
+            self.assertEqual(st.get_setting("confirm_remove", "1"), "1")
+            st.set_setting("confirm_remove", "0")
+            self.assertEqual(st.get_setting("confirm_remove", "1"), "0")
+            self.assertEqual(st.scans(), [])
+            sid = st.save_scan({"brand": "Samsung", "model": "SM-T220", "android": "14"},
+                               [AppItem(package="com.example.x", category="safe", size_kb=2048)])
+            rows = st.scans()
+            self.assertEqual(len(rows), 1)
+            self.assertEqual(rows[0]["id"], sid)
+            st.close()
+
+
+class AiSelectTests(unittest.TestCase):
+    def _apps(self):
+        apps = []
+        safe = AppItem(package="com.example.game", label="Game", size_kb=100 * 1024,
+                       system=True, category="safe")
+        locked = AppItem(package="com.android.settings", label="Settings", size_kb=1000,
+                         system=True, category="keep", lock_reason="essential")
+        protected = AppItem(package="com.whatsapp", label="WhatsApp", size_kb=1000,
+                            system=False, category="keep", protected=True)
+        userapp = AppItem(package="com.example.userapp", label="User App", size_kb=1000,
+                          system=False, category="keep")
+        return [safe, locked, protected, userapp]
+
+    def test_candidates_exclude_locked_and_protected(self):
+        from ai_select import build_candidates
+        pkgs = {c["package"] for c in build_candidates(self._apps())}
+        self.assertEqual(pkgs, {"com.example.game"})
+
+    def test_parse_picks_validates(self):
+        from ai_select import parse_picks
+        valid = ["com.example.game", "com.example.other"]
+        self.assertEqual(parse_picks('["com.example.game", "com.evil.fake"]', valid),
+                         ["com.example.game"])
+        self.assertEqual(parse_picks("try com.example.other maybe", valid),
+                         ["com.example.other"])
+        self.assertEqual(parse_picks("no idea", valid), [])
+
+    def test_ai_select_openai_shape_validates_picks(self):
+        from ai_select import ai_select
+        apps = self._apps()
+
+        def fake_post(url, headers, payload):
+            self.assertTrue(url.endswith("/chat/completions"))
+            self.assertEqual(headers["Authorization"], "Bearer testkey")
+            return {"choices": [{"message": {"content":
+                    '["com.example.game", "com.android.settings", "com.hallucinated.app"]'}}]}
+
+        cfg = {"provider": "openai", "key": "testkey", "model": "gpt-4o-mini", "base": ""}
+        picks, info = ai_select(apps, "remove games", cfg, post_json=fake_post)
+        self.assertEqual([a.package for a in picks], ["com.example.game"])
+        self.assertEqual(info["candidates_sent"], 1)
+
+    def test_ai_select_missing_key_raises(self):
+        from ai_select import AiError, ai_select
+        with self.assertRaises(AiError):
+            ai_select(self._apps(), "games", {"provider": "openai", "key": "", "model": "x", "base": ""})
+
+
 if __name__ == "__main__":
     unittest.main()
